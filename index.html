@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy AI — Sales Desk & Outils Commerciaux</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        galaxy: {
+                            cyan: '#06b6d4',
+                            blue: '#2563eb',
+                            indigo: '#4f46e5',
+                            purple: '#7c3aed',
+                            surface: '#f8fafc',
+                        }
+                    },
+                    boxShadow: {
+                        'samsung': '0 10px 30px -5px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.03)',
+                        'samsung-hover': '0 20px 40px -8px rgba(37, 99, 235, 0.12), 0 8px 16px -4px rgba(6, 182, 212, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f6f8fb;
+            color: #0f172a;
+        }
+        .galaxy-gradient-text {
+            background: linear-gradient(135deg, #06b6d4 0%, #2563eb 50%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .galaxy-gradient-bg {
+            background: linear-gradient(135deg, #06b6d4 0%, #2563eb 55%, #7c3aed 100%);
+        }
+        /* Pill headers matching the 4-pillars slide */
+        .galaxy-border-pill-cyan {
+            position: relative;
+            background: #ffffff;
+            border-radius: 1rem;
+            z-index: 1;
+        }
+        .galaxy-border-pill-cyan::before {
+            content: "";
+            position: absolute;
+            inset: -2.5px;
+            border-radius: 1.15rem;
+            background: linear-gradient(90deg, #10b981 0%, #06b6d4 45%, #0284c7 100%);
+            z-index: -1;
+        }
+        .galaxy-border-pill-dark {
+            position: relative;
+            background: #ffffff;
+            border-radius: 1rem;
+            z-index: 1;
+        }
+        .galaxy-border-pill-dark::before {
+            content: "";
+            position: absolute;
+            inset: -2.5px;
+            border-radius: 1.15rem;
+            background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 60%, #0284c7 100%);
+            z-index: -1;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+        }
+        /* Subtle slide background pattern */
+        .samsung-slide-bg {
+            background: radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.09) 0%, transparent 42%),
+                        radial-gradient(circle at 12% 85%, rgba(37, 99, 235, 0.07) 0%, transparent 45%),
+                        linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+                <!-- Brand -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-white border border-slate-200/90 flex items-center justify-center shadow-sm p-1.5">
+                            <!-- Exact 4-Star Galaxy AI Logo SVG (from image_38f5b5.png) -->
+                            <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="gai-top-star" x1="35" y1="8" x2="55" y2="38" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#3c91b8"/>
+                                        <stop offset="100%" stop-color="#69d69c"/>
+                                    </linearGradient>
+                                    <linearGradient id="gai-mid-star" x1="28" y1="40" x2="52" y2="96" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#3877f2"/>
+                                        <stop offset="55%" stop-color="#489be0"/>
+                                        <stop offset="100%" stop-color="#6ee3a3"/>
+                                    </linearGradient>
+                                    <linearGradient id="gai-main-star" x1="55" y1="22" x2="95" y2="95" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#2b60e4"/>
+                                        <stop offset="100%" stop-color="#4b87f7"/>
+                                    </linearGradient>
+                                    <linearGradient id="gai-bot-star" x1="88" y1="82" x2="106" y2="108" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#2b60e4"/>
+                                        <stop offset="100%" stop-color="#4884f6"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Top-left small teal-mint star -->
+                                <path d="M44 10C45.3 10 46.2 18.2 47.4 19.6C48.6 21 56 21.8 56 23C56 24.2 48.6 25 47.4 26.4C46.2 27.8 45.3 36 44 36C42.7 36 41.8 27.8 40.6 26.4C39.4 25 32 24.2 32 23C32 21.8 39.4 21 40.6 19.6C41.8 18.2 42.7 10 44 10Z" fill="url(#gai-top-star)"/>
+                                <!-- Middle-left medium blue-to-mint star -->
+                                <path d="M40 42C42.2 42 43.8 57.5 46 60.2C48.2 62.9 62 64.5 62 67C62 69.5 48.2 71.1 46 73.8C43.8 76.5 42.2 94 40 94C37.8 94 36.2 76.5 34 73.8C31.8 71.1 18 69.5 18 67C18 64.5 31.8 62.9 34 60.2C36.2 57.5 37.8 42 40 42Z" fill="url(#gai-mid-star)"/>
+                                <!-- Large main royal-blue star with crisp white knockout border -->
+                                <path d="M74 20C77.2 20 79.6 42.5 82.8 46.4C86 50.3 106 52.6 106 56.5C106 60.4 86 62.7 82.8 66.6C79.6 70.5 77.2 94 74 94C70.8 94 68.4 70.5 65.2 66.6C62 62.7 42 60.4 42 56.5C42 52.6 62 50.3 65.2 46.4C68.4 42.5 70.8 20 74 20Z" fill="url(#gai-main-star)" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+                                <!-- Bottom-right small royal-blue star -->
+                                <path d="M97 82C98.3 82 99.2 90.2 100.4 91.6C101.6 93 109 93.8 109 95C109 96.2 101.6 97 100.4 98.4C99.2 99.8 98.3 108 97 108C95.7 108 94.8 99.8 93.6 98.4C92.4 97 85 96.2 85 95C85 93.8 92.4 93 93.6 91.6C94.8 90.2 95.7 82 97 82Z" fill="url(#gai-bot-star)"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-extrabold text-lg tracking-tight text-slate-900">Galaxy AI</span>
+                                <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-slate-900 text-white rounded-full">Sales Desk</span>
+                            </div>
+                            <p class="text-xs text-slate-500 hidden sm:block">Assistant Commercial & Verticales Métiers Samsung Enterprise</p>
+                        </div>
+                    </div>
+                    <!-- Mobile Quick Badge -->
+                    <span class="md:hidden inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-100">
+                        <span class="w-4 h-4 inline-flex items-center justify-center" data-galaxy-stars="sm"></span> Édition Terrain
+                    </span>
+                </div>
+
+                <!-- Navigation Tabs (3 Tabs: Boîte à Prompts, Use Cases Métiers, Quel terminal ?) -->
+                <nav class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 no-scrollbar" aria-label="Navigation principale">
+                    <button onclick="switchTab('prompts')" id="nav-prompts" class="nav-tab tab-active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all">
+                        <i data-lucide="terminal-square" class="w-4 h-4"></i>
+                        <span>Boîte à Prompts</span>
+                        <span class="ml-0.5 px-1.5 py-0.5 text-[10px] font-bold bg-white/25 text-white rounded-md">Pro</span>
+                    </button>
+                    <button onclick="switchTab('verticals')" id="nav-verticals" class="nav-tab text-slate-600 hover:bg-slate-100 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all">
+                        <i data-lucide="briefcase" class="w-4 h-4"></i>
+                        <span>Use Cases Métiers</span>
+                    </button>
+                    <button onclick="switchTab('devices')" id="nav-devices" class="nav-tab text-slate-600 hover:bg-slate-100 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all">
+                        <i data-lucide="smartphone" class="w-4 h-4"></i>
+                        <span>Quel terminal ?</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Compact & Impactful Hero Banner focused on Commercial Productivity -->
+    <section class="relative overflow-hidden samsung-slide-bg border-b border-slate-200/80">
+        <!-- Geometric Low-Poly Facets -->
+        <svg class="absolute top-0 right-0 w-72 sm:w-96 h-64 text-slate-400/20 pointer-events-none" viewBox="0 0 400 300" fill="none">
+            <polygon points="260,0 310,45 295,10" fill="#64748b" opacity="0.35"/>
+            <polygon points="330,15 375,65 345,85" fill="#475569" opacity="0.3"/>
+            <polygon points="385,0 400,70 375,40" fill="#94a3b8" opacity="0.4"/>
+            <polygon points="275,75 325,95 295,120" fill="#cbd5e1" opacity="0.5"/>
+            <polygon points="345,95 385,155 355,175" fill="#64748b" opacity="0.3"/>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Left Column: Title, 4-Star Emblem, Value Prop -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-blue-200/80 shadow-xs text-blue-700 text-xs font-bold mb-3">
+                        <span class="w-4 h-4 inline-flex items-center justify-center" data-galaxy-stars="sm"></span>
+                        <span>Assistant Commercial Prêt à l’Emploi • Galaxy AI B2B</span>
+                    </div>
+
+                    <h1 class="font-display text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-slate-900 leading-[1.15] flex flex-wrap items-center gap-3">
+                        <span>Accélérez vos rendez-vous clients</span>
+                        <span class="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-2xl shadow-md border border-slate-100 p-1.5" data-galaxy-stars="lg"></span>
+                    </h1>
+                    <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                        Personnalisez vos prompts commerciaux en temps réel, explorez les <strong class="text-slate-900 font-semibold">use cases par verticale métier</strong> et identifiez le terminal <strong class="text-blue-700 font-semibold">Premium Galaxy AI (dès le S26 FE)</strong> adapté à chaque profil.
+                    </p>
+
+                    <!-- Quick Navigation Pills -->
+                    <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                        <button onclick="switchTab('prompts')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-xs transition-all">
+                            <i data-lucide="terminal-square" class="w-3.5 h-3.5 text-cyan-400"></i>
+                            <span>5 Prompts RDV Clients</span>
+                        </button>
+                        <button onclick="switchTab('verticals')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-blue-50 text-slate-800 border border-slate-200 text-xs font-semibold shadow-2xs transition-all">
+                            <i data-lucide="briefcase" class="w-3.5 h-3.5 text-blue-600"></i>
+                            <span>Use Cases par Verticale</span>
+                        </button>
+                        <button onclick="switchTab('devices')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-cyan-50 text-slate-800 border border-slate-200 text-xs font-semibold shadow-2xs transition-all">
+                            <i data-lucide="smartphone" class="w-3.5 h-3.5 text-cyan-600"></i>
+                            <span>Compatibilités IA</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ========================================================= -->
+        <!-- SECTION 1 (DEFAULT): BOÎTE À PROMPTS COMMERCIAUX          -->
+        <!-- ========================================================= -->
+        <section id="tab-prompts" class="tab-content animate-fade-in">
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-samsung mb-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-2">
+                            <span class="w-4 h-4 inline-flex items-center justify-center" data-galaxy-stars="sm"></span> Générateur Interactif • Étapes du Cycle de Vente
+                        </div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Boîte à Prompts — Planification & RDV Clients</h2>
+                        <p class="text-sm text-slate-600 mt-1">Complétez les champs de contexte : le prompt s'actualise en direct sur l'écran Galaxy AI prêt à être copié.</p>
+                    </div>
+
+                    <!-- Instant Search Bar -->
+                    <div class="relative w-full lg:w-80 shrink-0">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="prompt-search-input" oninput="filterPrompts()" placeholder="Rechercher (ex: briefing, relance, objection...)"
+                            class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+                    </div>
+                </div>
+
+                <!-- Prompt Category Tabs -->
+                <div id="prompt-categories" class="flex items-center gap-2 overflow-x-auto pt-5 mt-5 border-t border-slate-100">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Prompts Grid -->
+            <div id="prompts-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 2: USE CASES MÉTIERS + MÉMO COMPACT 4 PILIERS AI   -->
+        <!-- ========================================================= -->
+        <section id="tab-verticals" class="tab-content hidden animate-fade-in space-y-7">
+
+            <!-- COLLAPSIBLE COMPACT MEMO: LES 4 PILIERS GALAXY AI -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-samsung overflow-hidden">
+                <div class="px-5 py-4 bg-gradient-to-r from-slate-50 via-blue-50/40 to-cyan-50/40 flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" onclick="togglePillarsMemo()" class="flex items-center gap-3 text-left group">
+                        <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-2xs p-1.5 flex items-center justify-center shrink-0" data-galaxy-stars="sm"></span>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-extrabold text-sm sm:text-base text-slate-900">Mémo : Les 4 piliers Galaxy AI</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Rappel rapide des fonctionnalités — cliquez sur un outil pour ouvrir sa démo B2B en 3 étapes</p>
+                        </div>
+                    </button>
+
+                    <div class="flex items-center gap-2.5">
+                        <label id="memo-new-filter-wrap" for="filter-new-toggle" class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer shadow-2xs">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                            <span>New 2026 uniquement</span>
+                            <input type="checkbox" id="filter-new-toggle" onchange="renderPillarsMemo()" class="w-3.5 h-3.5 text-blue-600 rounded border-slate-300 focus:ring-blue-500 cursor-pointer">
+                        </label>
+                        <button type="button" onclick="togglePillarsMemo()" id="memo-toggle-btn"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+                            <span id="memo-toggle-label">Replier</span>
+                            <i data-lucide="chevron-up" id="memo-toggle-icon" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Compact 4-Column Grid inside Memo -->
+                <div id="pillars-memo-body" class="p-4 sm:p-5 border-t border-slate-100">
+                    <div id="pillars-container" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN FOCUS: USE CASES PAR VERTICALE MÉTIER -->
+            <div>
+                <div class="mb-4">
+                    <div class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i> Scénarios Sectoriels B2B
+                    </div>
+                    <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Use Cases par Verticale Métier</h2>
+                    <p class="text-sm text-slate-600 mt-1">Découvrez comment combiner les outils Galaxy AI en situation réelle pour générer des gains mesurables chez vos clients.</p>
+                </div>
+
+                <!-- Sector Filter Pills -->
+                <div id="vertical-filters" class="flex items-center gap-2 overflow-x-auto pb-3 mb-5">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- Use Cases Grid -->
+                <div id="vertical-cards-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 3: QUEL TERMINAL EST FAIT POUR TOI ?              -->
+        <!-- ========================================================= -->
+        <section id="tab-devices" class="tab-content hidden animate-fade-in space-y-10">
+
+            <!-- 1. MATRICE DE COMPATIBILITÉ GALAXY AI PAR MODÈLES (DÉCEMBRE 2026) -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-samsung">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-white">Référentiel Décembre 2026</span>
+                            <span class="text-xs font-semibold text-blue-600">14 familles de terminaux</span>
+                        </div>
+                        <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Fonctionnalités Galaxy AI par modèles</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Sélectionnez un modèle ou une catégorie pour mettre en surbrillance ses fonctionnalités compatibles.</p>
+                    </div>
+
+                    <!-- Highlight Filter -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="matrix-model-filter" class="text-xs font-semibold text-slate-600">Surligner un modèle :</label>
+                        <select id="matrix-model-filter" onchange="renderCompatibilityMatrix()"
+                                class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="all">Afficher toute la matrice</option>
+                            <option value="S26 Series / S26 FE" selected>Galaxy S26 Series / S26 FE (Standard B2B Recommandé)</option>
+                            <option value="Z Fold8 / Z Fold8 Ultra / Z Flip8">Galaxy Z Fold8 / Z Fold8 Ultra / Z Flip8</option>
+                            <option value="S25 Series / S25 FE">Galaxy S25 Series / S25 FE</option>
+                            <option value="Z Fold7 / Z Flip7">Galaxy Z Fold7 / Z Flip7</option>
+                            <option value="S24 Series / S24 FE">Galaxy S24 Series / S24 FE</option>
+                            <option value="Tab S10, S11, S12 Series">Galaxy Tab S10, S11, S12 Series</option>
+                            <option value="Tab S8 Series / Tab S9 Series">Galaxy Tab S8 Series / Tab S9 Series</option>
+                            <option value="XCover7 Pro">Galaxy XCover7 Pro (Complément terrain durci)</option>
+                            <option value="A57 / A37 / A27">Galaxy A57 / A37 / A27</option>
+                            <option value="A56">Galaxy A56</option>
+                            <option value="A55 / A54 / A36 / A35 / A34 / A26">Galaxy A55 / A54 / A36 / A35 / A34 / A26</option>
+                            <option value="A18 / A17">Galaxy A18 / A17</option>
+                            <option value="Tab Active5 Pro">Galaxy Tab Active5 Pro</option>
+                            <option value="Tab S10 Lite / Tab S10 FE/FE+ / Tab S9 FE/FE+">Tab S10 Lite / Tab S10 FE / Tab S9 FE</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Scrollable Matrix Table -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table id="compatibility-matrix-table" class="w-full text-left border-collapse min-w-[1150px]">
+                        <!-- Populated dynamically via JS -->
+                    </table>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-500">
+                    <div class="flex items-center gap-4">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-blue-600 text-white inline-flex items-center justify-center font-bold text-[10px]">X</span> Fonctionnalité disponible</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-100 border border-slate-200 inline-block"></span> Non disponible sur ce modèle</span>
+                    </div>
+                    <span>Note : « Now Nudge » est disponible à partir des séries Galaxy S25 / S25 FE, S26 / S26 FE et Z Fold7 / Z Flip7 / Z8.</span>
+                </div>
+            </div>
+
+            <!-- 2. DIAGNOSTIC INTERACTIF DU BESOIN CLIENT -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-samsung">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="#2563eb"/></svg>
+                            <span>Configurateur & Valeur B2B</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Pourquoi passer sur du Premium dès le Galaxy S26 FE ?</h3>
+                        <p class="text-sm text-slate-600 mt-1">Maximisez le retour sur investissement de vos flottes : accédez à la pleine puissance de <strong>Galaxy AI sur les 4 piliers</strong>, au traitement <strong>IA en local (On-Device)</strong> et à la sécurité <strong>Samsung Knox</strong>.</p>
+                    </div>
+                    <a href="https://samsungpm.github.io/Dashboard-ProductManagement/#smt/comparison" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 shadow-sm transition-all shrink-0">
+                        <i data-lucide="external-link" class="w-4 h-4 text-cyan-400"></i>
+                        <span>Ouvrir le Comparateur PM Samsung</span>
+                    </a>
+                </div>
+
+                <!-- Interactive Need Toggles -->
+                <div class="mt-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-3">1. Sélectionnez les besoins IA & contraintes métiers :</span>
+                    <div id="device-needs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Real-Time Recommendation Output -->
+                <div id="device-recommendation-box" class="mt-6">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- 3. SCHÉMA VISUEL : IA ACCESSIBLE VS GALAXY AI PREMIUM DÈS LE S26 FE -->
+            <div>
+                <div class="mb-5">
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Le saut de valeur vers le Premium Galaxy AI</h3>
+                    <p class="text-sm text-slate-600 mt-1">Comparez le périmètre de l'IA accessible face à la productivité native débloquée dès le <strong>Galaxy S26 FE</strong>.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- LEFT CARD: IA ACCESSIBLE -->
+                    <div class="bg-white rounded-3xl p-6 border-2 border-slate-200/90 shadow-samsung flex flex-col justify-between relative overflow-hidden">
+                        <div>
+                            <div class="flex items-center justify-center gap-2.5 mb-5">
+                                <span class="px-4 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700">Galaxy A & Durcis</span>
+                            </div>
+
+                            <div class="mx-auto max-w-sm py-2.5 px-6 rounded-full text-center font-display font-extrabold text-base sm:text-lg text-slate-700 bg-slate-100 border border-slate-200">
+                                IA accessible
+                            </div>
+
+                            <div class="mt-5 space-y-2.5">
+                                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-start gap-2.5">
+                                    <i data-lucide="info" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>
+                                    <p class="text-xs text-slate-600 leading-relaxed"><strong class="text-slate-800">Limité surtout à des IA externes :</strong> l'expérience repose principalement sur Gemini dans le cloud et Entourer pour chercher avec Google.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-start gap-2.5">
+                                    <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                                    <p class="text-xs text-slate-600 leading-relaxed"><strong class="text-slate-800">Uniquement sur A27, A37 et A57 :</strong> ces modèles intègrent un peu de traduction et de transcription, mais cela reste nettement en retrait par rapport au niveau des gammes Premium.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-dashed border-slate-200 flex flex-col items-center">
+                            <div class="w-full max-w-sm rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 text-center">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Périmètre principal</div>
+                                <div class="text-xs font-semibold text-slate-700">Gemini + Entourer pour chercher avec Google</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT CARD: GALAXY AI COMPLET & LOCAL DÈS LE S26 FE -->
+                    <div class="bg-white rounded-3xl p-6 border-2 border-cyan-400/90 shadow-samsung flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 w-44 h-44 bg-cyan-400/15 rounded-full blur-2xl pointer-events-none"></div>
+                        <div>
+                            <div class="flex flex-wrap items-center justify-center gap-2 mb-5">
+                                <span class="px-4 py-1 rounded-full text-xs font-bold bg-blue-700 text-white shadow-sm">Dès Galaxy S26 FE</span>
+                                <span class="px-4 py-1 rounded-full text-xs font-bold bg-blue-700 text-white shadow-sm">S Series</span>
+                                <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-cyan-50 text-cyan-800 border border-cyan-200">Z Series</span>
+                            </div>
+
+                            <!-- Device Silhouettes Illustration -->
+                            <div class="flex items-end justify-center gap-2.5 mb-3 pt-1">
+                                <div class="w-12 h-20 rounded-xl bg-blue-900 border-2 border-cyan-400 flex flex-col items-center justify-between p-1.5 shadow-md">
+                                    <span class="w-3 h-1 rounded-full bg-cyan-300"></span>
+                                    <span class="text-[8px] font-extrabold text-white text-center leading-tight">S26 FE</span>
+                                </div>
+                                <div class="w-12 h-22 rounded-xl bg-slate-100 border border-slate-300 flex flex-col items-center justify-between p-1.5 shadow-sm">
+                                    <div class="flex flex-col gap-0.5 self-start"><span class="w-1.5 h-1.5 rounded-full bg-slate-800"></span><span class="w-1.5 h-1.5 rounded-full bg-slate-800"></span><span class="w-1.5 h-1.5 rounded-full bg-slate-800"></span></div>
+                                    <span class="text-[8px] font-bold text-slate-800">S Series</span>
+                                </div>
+                                <div class="w-22 h-20 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-cyan-400 border-2 border-slate-900 flex flex-col items-center justify-center p-1.5 shadow-md relative">
+                                    <span class="text-[9px] font-extrabold text-white text-center leading-tight">Z Series</span>
+                                </div>
+                                <div class="w-14 h-16 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center p-1 shadow-sm">
+                                    <span class="text-[8px] font-bold text-cyan-300 text-center">Tab S Series</span>
+                                </div>
+                            </div>
+
+                            <div class="mx-auto max-w-sm py-2.5 px-6 rounded-full flex items-center justify-center gap-2 font-display font-extrabold text-base sm:text-lg text-white shadow-md bg-gradient-to-r from-blue-700 via-blue-500 to-cyan-400">
+                                <span>Galaxy AI Complet & Local</span>
+                                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M14.5 4.2C14.8 4.2 15.1 4.4 15.2 4.7L16.8 9.2L21.3 10.8C21.6 10.9 21.8 11.2 21.8 11.5C21.8 11.8 21.6 12.1 21.3 12.2L16.8 13.8L15.2 18.3C15.1 18.6 14.8 18.8 14.5 18.8C14.2 18.8 13.9 18.6 13.8 18.3L12.2 13.8L7.7 12.2C7.4 12.1 7.2 11.8 7.2 11.5C7.2 11.2 7.4 10.9 7.7 10.8L12.2 9.2L13.8 4.7C13.9 4.4 14.2 4.2 14.5 4.2Z"/>
+                                    <path d="M7.8 9.8C8.0 9.8 8.2 9.9 8.3 10.1L9.3 12.9C8.2 13.3 7.4 14.2 7.4 15.4C7.4 16.6 8.2 17.5 9.3 17.9L8.3 20.7C8.2 20.9 8.0 21.0 7.8 21.0C7.6 21.0 7.4 20.9 7.3 20.7L6.1 17.3L2.7 16.1C2.5 16.0 2.4 15.8 2.4 15.6C2.4 15.4 2.5 15.2 2.7 15.1L6.1 13.9L7.3 10.1C7.4 9.9 7.6 9.8 7.8 9.8Z"/>
+                                </svg>
+                            </div>
+
+                            <div class="mt-4 text-center">
+                                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 font-display font-bold text-xs sm:text-sm text-blue-700">
+                                    <span>Communiquer</span>
+                                    <span>Travailler</span>
+                                    <span>S'informer</span>
+                                    <span>Créer</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1.5">L'ensemble des 4 piliers Galaxy AI + traitement <strong>IA en local (On-Device)</strong> sécurisé par Samsung Knox</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-dashed border-cyan-200 flex flex-col items-center">
+                            <div class="w-full max-w-sm rounded-2xl border border-blue-200 bg-blue-50/60 p-3.5 text-center">
+                                <div class="text-xs font-bold text-blue-900">+ Gemini + Entourer pour chercher avec Google</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. COMPARATEUR RAPIDE DES TERMINAUX PREMIUM B2B -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-slate-900">Les 4 Piliers de l'Offre Premium B2B</h3>
+                        <p class="text-sm text-slate-600 mt-0.5">Positionnement valeur, puissance NPU, IA en local et profil utilisateur recommandé dès le Galaxy S26 FE.</p>
+                    </div>
+                    <a href="https://samsungpm.github.io/Dashboard-ProductManagement/#smt/comparison" target="_blank" rel="noopener noreferrer"
+                       class="text-xs font-bold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1">
+                        <span>Comparer les fiches techniques complètes sur Dashboard PM</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div id="device-benchmarks-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: DÉTAIL FONCTIONNALITÉ GALAXY AI (DÉMO 3 ÉTAPES)    -->
+    <!-- ========================================================= -->
+    <div id="feature-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative animate-fade-in max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('feature-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="feature-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium animate-fade-in">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i>
+        <span id="toast-message">Prompt copié dans le presse-papiers !</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200/80 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-slate-800">Galaxy AI — Sales Desk</span>
+                <span>•</span>
+                <span>Conçu pour les forces de vente et formateurs Samsung Enterprise</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1 text-slate-600 font-medium">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i> Protection des données Samsung Knox
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT DATA & LOGIC -->
+    <script>
+        // =========================================================================
+        // 3. DATA: BOÎTE À PROMPTS COMMERCIAUX (5 SCÉNARIOS B2B SAMSUNG)
+        // =========================================================================
+        const salesPrompts = [
+            {
+                id: 'prm-briefing-express',
+                category: 'Préparation RDV',
+                title: '1. Préparation globale de rendez-vous (Briefing Express)',
+                idealFor: "Comprendre rapidement les enjeux d'un prospect et aligner l'offre Samsung avant un premier échange.",
+                variables: [
+                    { key: 'entreprise', label: 'Entreprise cible', placeholder: "Ex : Bouygues Construction", defaultValue: "[Nom de l'entreprise]" },
+                    { key: 'secteur', label: "Secteur d'activité", placeholder: "Ex : BTP, Santé, Retail, Logistique", defaultValue: "[Secteur, ex : BTP, Santé, Retail, Logistique]" },
+                    { key: 'flotte', label: 'Taille / Flotte estimée', placeholder: "Ex : 350 collaborateurs / 200 mobiles", defaultValue: "[Nombre de collaborateurs ou taille de parc]" },
+                    { key: 'interlocuteurs', label: 'Interlocuteur(s)', placeholder: "Ex : Marc Dupont, DSI", defaultValue: "[Prénom, Nom, Poste exact, ex : DSI, Directeur Achats, DRH]" },
+                    { key: 'poste', label: 'Poste du contact principal', placeholder: "Ex : DSI / Directeur Achats", defaultValue: "[Poste du contact]" },
+                    { key: 'objectif', label: 'Objectif du RDV', placeholder: "Ex : Renouvellement de flotte, présentation Galaxy AI", defaultValue: "[Ex : Découverte, renouvellement de flotte, présentation Galaxy AI, bascule Android/Knox]" },
+                    { key: 'concurrent', label: 'Concurrent actuel (si connu)', placeholder: "Ex : Apple, Lenovo, Zebra, flotte hétérogène", defaultValue: "[Ex : Apple, Lenovo, Zebra, flotte hétérogène]" }
+                ],
+                template: "Agis comme un stratège commercial B2B senior spécialisé dans les solutions mobiles d'entreprise chez Samsung. Je prépare un rendez-vous client et j'ai besoin d'un briefing structuré pour maximiser mon impact.\nContexte du rendez-vous :\n- Entreprise cible : {entreprise}\n- Secteur d'activité : {secteur}\n- Taille / Flotte estimée : {flotte}\n- Interlocuteur(s) : {interlocuteurs}\n- Objectif du RDV : {objectif}\n- Concurrent actuel (si connu) : {concurrent}\nGénère-moi :\n1. 3 enjeux majeurs actuels du secteur de {entreprise} liés à la mobilité, la productivité ou la cybersécurité.\n2. 3 questions de découverte percutantes adaptées au poste de {poste} pour identifier ses points de douleur (pain points).\n3. Une proposition de valeur Samsung sur-mesure reliant ses besoins à nos solutions (ex : sécurité Samsung Knox, gains de temps Galaxy AI, résistance gamme XCover/Tab Active, ou continuité de travail Samsung DeX).\n4. 2 objections probables liées à {concurrent} et les arguments précis pour y répondre."
+            },
+            {
+                id: 'prm-prospection-mail',
+                category: 'Prospection',
+                title: "2. Rédaction d'un mail d'approche / prise de RDV (Prospection ciblée)",
+                idealFor: "Obtenir un créneau auprès d'un décideur en personnalisant l'accroche selon son métier.",
+                variables: [
+                    { key: 'destinataire', label: 'Prénom + Nom', placeholder: "Ex : Claire Martin", defaultValue: "[Prénom + Nom]" },
+                    { key: 'poste', label: 'Poste', placeholder: "Ex : Directrice IT", defaultValue: "[Poste]" },
+                    { key: 'entreprise', label: "Nom de l'entreprise", placeholder: "Ex : Veolia", defaultValue: "[Nom de l'entreprise]" },
+                    { key: 'secteur', label: 'Secteur', placeholder: "Ex : Services à l'environnement", defaultValue: "[Secteur]" },
+                    { key: 'actualite', label: "Actualité ou contexte de l'entreprise", placeholder: "Ex : Levée de fonds, déploiement télétravail, renouvellement matériel", defaultValue: "[Ex : Levée de fonds, déploiement télétravail, renouvellement matériel, fusion]" },
+                    { key: 'angle', label: "Angle d'attaque Samsung choisi", placeholder: "Ex : Booster la productivité terrain avec Galaxy AI", defaultValue: "[Ex : Réduire le TCO avec Knox Suite, booster la productivité terrain avec Galaxy AI, remplacer les PC par Samsung DeX]" },
+                    { key: 'ton', label: 'Ton souhaité', placeholder: "Ex : Direct et orienté ROI", defaultValue: "[Ex : Direct et orienté ROI / Consultatif et expert]" }
+                ],
+                template: "Rédige un email de prospection B2B court, percutant et non-générique (moins de 150 mots) pour décrocher un rendez-vous de 20 minutes.\nMes paramètres :\n- Destinataire : {destinataire}, {poste} chez {entreprise}\n- Actualité ou contexte de l'entreprise : {actualite}\n- Angle d'attaque Samsung choisi : {angle}\n- Ton souhaité : {ton}\nStructure attendue :\n- 3 propositions d'objets d'email à fort taux d'ouverture (sans mots spam).\n- Une accroche personnalisée liée au secteur {secteur} ou à l'actualité mentionnée.\n- Une promesse de valeur claire et chiffrée si possible, sans jargon technique excessif.\n- Un appel à l'action (Call-to-Action) simple proposant deux créneaux ou une question fermée."
+            },
+            {
+                id: 'prm-demo-usecase',
+                category: 'Soutenance & Démo',
+                title: "3. Préparation d'une démonstration produit & cas d'usage métier",
+                idealFor: "Rendre concrets Galaxy AI, Knox ou DeX lors d'un rendez-vous de soutenance ou d'atelier.",
+                variables: [
+                    { key: 'entreprise', label: "Nom de l'entreprise", placeholder: "Ex : Kiloutou", defaultValue: "[Nom de l'entreprise]" },
+                    { key: 'secteur', label: 'Secteur', placeholder: "Ex : Location matériel BTP", defaultValue: "[Secteur]" },
+                    { key: 'produits', label: 'Produits présentés', placeholder: "Ex : Galaxy S26 / Z Fold8 / Galaxy Tab Active5 / XCover7 Pro", defaultValue: "[Ex : Galaxy S26 / Z Fold8 / Galaxy Tab Active5 / XCover7 Pro]" },
+                    { key: 'profils', label: 'Profils des utilisateurs finaux', placeholder: "Ex : Commerciaux itinérants, techniciens de maintenance", defaultValue: "[Ex : Commerciaux itinérants, techniciens de maintenance, cadres dirigeants, soignants]" },
+                    { key: 'outils', label: 'Outils métier utilisés par le client', placeholder: "Ex : Microsoft 365, Salesforce, SAP", defaultValue: "[Ex : Microsoft 365, Salesforce, SAP, Google Workspace]" }
+                ],
+                template: "Je suis KAM B2B chez Samsung et je vais présenter nos terminaux à {entreprise} (secteur : {secteur}). Je veux éviter un discours catalogue et leur montrer des cas d'usage ultra-concrets pour leurs équipes.\nDétails de la démo :\n- Produits présentés : {produits}\n- Profils des utilisateurs finaux : {profils}\n- Outils métier utilisés par le client (si connus) : {outils}\nConstruis un scénario de démonstration en 3 étapes (« Avant / Avec Samsung / Bénéfice ») :\n1. Un scénario Productivité & IA (utilisant Galaxy AI : Assistant Notes, Traduction instantanée, Retranscription ou Entourer pour chercher).\n2. Un scénario Mobilité & Ergonomie (ex : usage du grand écran pliable, utilisation avec des gants, ou poste de travail mobile avec Samsung DeX).\n3. Un scénario Sécurité & Déploiement IT (rassurer la DSI sur la gestion de flotte avec Knox Manage / Knox Guard et la protection des données)."
+            },
+            {
+                id: 'prm-switch-concurrent',
+                category: 'Soutenance & Démo',
+                title: '4. Argumentaire de bascule concurrentielle (Switch Apple / Autre marque)',
+                idealFor: "Préparer un rendez-vous où le client est historique chez la concurrence (notamment iOS).",
+                variables: [
+                    { key: 'entreprise', label: "Nom de l'entreprise", placeholder: "Ex : Groupe Nexans", defaultValue: "[Nom de l'entreprise]" },
+                    { key: 'concurrent', label: 'Concurrent actuel', placeholder: "Ex : Apple iOS", defaultValue: "[Concurrent actuel, ex : Apple iOS]" },
+                    { key: 'poste', label: 'Interlocuteur clé', placeholder: "Ex : Directeur Financier / Responsable Flotte Mobile", defaultValue: "[Poste, ex : Directeur Financier / Responsable Flotte Mobile]" },
+                    { key: 'freins', label: 'Freins identifiés au changement', placeholder: "Ex : Habitudes des utilisateurs, coût de migration MDM", defaultValue: "[Ex : Habitudes des utilisateurs, crainte sur la sécurité, coût de migration MDM]" },
+                    { key: 'modeles', label: 'Modèles Samsung poussés', placeholder: "Ex : Gamme Galaxy S / Galaxy A Enterprise Edition", defaultValue: "[Ex : Gamme Galaxy S / Galaxy A Enterprise Edition]" }
+                ],
+                template: "Aide-moi à préparer mon argumentaire pour convaincre {entreprise} d'envisager Samsung B2B face à leur fournisseur actuel : {concurrent}.\nContexte du dossier :\n- Interlocuteur clé : {poste}\n- Freins identifiés au changement : {freins}\n- Modèles Samsung poussés : {modeles}\nFournis-moi :\n1. Un tableau comparatif (3 colonnes : Critère / Limite de {concurrent} / Avantage Samsung Enterprise Edition & Knox).\n2. 3 arguments financiers et opérationnels (TCO, durée de maintien des mises à jour de sécurité jusqu'à 7 ans, garantie, valeur de reprise).\n3. La phrase d'accroche idéale pour dédramatiser la conduite du changement auprès des collaborateurs."
+            },
+            {
+                id: 'prm-suivi-post-rdv',
+                category: 'Relance & Closing',
+                title: '5. Mail de suivi post-rendez-vous (Récapitulatif & Prochaines étapes)',
+                idealFor: "Verrouiller l'engagement du client juste après l'échange et formaliser un POC (Proof of Concept).",
+                variables: [
+                    { key: 'contact', label: 'Prénom + Nom', placeholder: "Ex : Julien Moreau", defaultValue: "[Prénom + Nom]" },
+                    { key: 'poste', label: 'Poste', placeholder: "Ex : DSI", defaultValue: "[Poste]" },
+                    { key: 'entreprise', label: "Nom de l'entreprise", placeholder: "Ex : Eiffage", defaultValue: "[Nom de l'entreprise]" },
+                    { key: 'enjeux', label: 'Enjeux clés confirmés par le client', placeholder: "Ex : Sécuriser les données sensibles, équiper 150 techniciens d'ici Q3", defaultValue: "[Ex : Sécuriser les données sensibles, équiper 150 techniciens d'ici Q3]" },
+                    { key: 'solutions', label: 'Solutions Samsung retenues', placeholder: "Ex : Prêt de 5 Galaxy S26 et test de Knox Suite", defaultValue: "[Ex : Prêt de 5 Galaxy S26 et test de Knox Suite]" },
+                    { key: 'nextstep', label: 'Prochaine étape (Next Step)', placeholder: "Ex : Lancement d'un POC de 3 semaines", defaultValue: "[Ex : Envoi d'un devis estimatif / Lancement d'un POC de 3 semaines / RDV technique avec le RSSI]" },
+                    { key: 'date', label: 'Date du prochain point', placeholder: "Ex : Jeudi 24 à 10h / Semaine 12", defaultValue: "[Date ou semaine]" }
+                ],
+                template: "Rédige un email de suivi professionnel et structuré suite à mon rendez-vous avec {contact} ({poste}) de {entreprise}.\nÉléments à intégrer :\n- Enjeux clés confirmés par le client : {enjeux}\n- Solutions Samsung retenues pour la suite : {solutions}\n- Prochaine étape (Next Step) : {nextstep}\n- Date du prochain point : {date}\nConsignes : Utilise des listes à puces pour la lisibilité, valorise le temps accordé, et termine par une validation claire des responsabilités de chacun d'ici le prochain point."
+            }
+        ];
+
+        // =========================================================================
+        // 4. DATA: DIAGNOSTIC TERMINAL, TERMINAUX PHARES & MATRICE DÉCEMBRE 2026
+        // =========================================================================
+        function getGalaxyStarsSVG(uid = 'default') {
+            return `
+                <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="gai-top-${uid}" x1="35" y1="8" x2="55" y2="38" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#3c91b8"/>
+                            <stop offset="100%" stop-color="#69d69c"/>
+                        </linearGradient>
+                        <linearGradient id="gai-mid-${uid}" x1="28" y1="40" x2="52" y2="96" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#3877f2"/>
+                            <stop offset="55%" stop-color="#489be0"/>
+                            <stop offset="100%" stop-color="#6ee3a3"/>
+                        </linearGradient>
+                        <linearGradient id="gai-main-${uid}" x1="55" y1="22" x2="95" y2="95" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#2b60e4"/>
+                            <stop offset="100%" stop-color="#4b87f7"/>
+                        </linearGradient>
+                        <linearGradient id="gai-bot-${uid}" x1="88" y1="82" x2="106" y2="108" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#2b60e4"/>
+                            <stop offset="100%" stop-color="#4884f6"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M44 10C45.3 10 46.2 18.2 47.4 19.6C48.6 21 56 21.8 56 23C56 24.2 48.6 25 47.4 26.4C46.2 27.8 45.3 36 44 36C42.7 36 41.8 27.8 40.6 26.4C39.4 25 32 24.2 32 23C32 21.8 39.4 21 40.6 19.6C41.8 18.2 42.7 10 44 10Z" fill="url(#gai-top-${uid})"/>
+                    <path d="M40 42C42.2 42 43.8 57.5 46 60.2C48.2 62.9 62 64.5 62 67C62 69.5 48.2 71.1 46 73.8C43.8 76.5 42.2 94 40 94C37.8 94 36.2 76.5 34 73.8C31.8 71.1 18 69.5 18 67C18 64.5 31.8 62.9 34 60.2C36.2 57.5 37.8 42 40 42Z" fill="url(#gai-mid-${uid})"/>
+                    <path d="M74 20C77.2 20 79.6 42.5 82.8 46.4C86 50.3 106 52.6 106 56.5C106 60.4 86 62.7 82.8 66.6C79.6 70.5 77.2 94 74 94C70.8 94 68.4 70.5 65.2 66.6C62 62.7 42 60.4 42 56.5C42 52.6 62 50.3 65.2 46.4C68.4 42.5 70.8 20 74 20Z" fill="url(#gai-main-${uid})" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M97 82C98.3 82 99.2 90.2 100.4 91.6C101.6 93 109 93.8 109 95C109 96.2 101.6 97 100.4 98.4C99.2 99.8 98.3 108 97 108C95.7 108 94.8 99.8 93.6 98.4C92.4 97 85 96.2 85 95C85 93.8 92.4 93 93.6 91.6C94.8 90.2 95.7 82 97 82Z" fill="url(#gai-bot-${uid})"/>
+                </svg>
+            `;
+        }
+
+        function getAppIconHTML(key, sizeClass = 'w-10 h-10') {
+            const k = String(key).toLowerCase();
+            const wrap = (bgClass, innerSVG) => `
+                <div class="${sizeClass} rounded-[28%] ${bgClass} flex items-center justify-center shrink-0 shadow-sm relative overflow-hidden">
+                    ${innerSVG}
+                </div>
+            `;
+
+            // 1. Téléphone vert (Traduction d'appels / Enregistrement et résumé d'appels / Filtrage d'appels)
+            if (k === 'call-assist' || k === 'call-record-summary' || k === 'call-filter' || k.includes('appel')) {
+                return wrap('bg-gradient-to-b from-[#2ad156] to-[#12b33e]', `
+                    <svg class="w-[58%] h-[58%] text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+                    </svg>
+                `);
+            }
+
+            // 2. Interprète bleu ciel
+            if (k === 'interpreter' || k.includes('interpr')) {
+                return wrap('bg-gradient-to-b from-[#38bdf8] to-[#0284c7]', `
+                    <svg class="w-[62%] h-[62%] text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="9" height="9" rx="2" fill="white" fill-opacity="0.2"/>
+                        <path d="M5.5 10.5L7.5 6l2 4.5M6 9.5h3"/>
+                        <rect x="12" y="11" width="9" height="9" rx="2" fill="white" fill-opacity="0.2"/>
+                        <path d="M14.5 14.5h4M16.5 13.5v1.5c0 2-1.5 3-2.5 3.5M15.5 16c.8 1 2 1.8 3 2.2"/>
+                    </svg>
+                `);
+            }
+
+            // 3. Assistant messages (Clavier / Bulle bleu Samsung)
+            if (k === 'chat-assist' || k.includes('message')) {
+                return wrap('bg-gradient-to-b from-[#3b82f6] to-[#1d4ed8]', `
+                    <svg class="w-[62%] h-[62%] text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="3" y="5" width="18" height="14" rx="3" fill="white" fill-opacity="0.95"/>
+                        <rect x="5.5" y="8" width="2" height="2" rx="0.5" fill="#1d4ed8"/>
+                        <rect x="9" y="8" width="2" height="2" rx="0.5" fill="#1d4ed8"/>
+                        <rect x="12.5" y="8" width="2" height="2" rx="0.5" fill="#1d4ed8"/>
+                        <rect x="16" y="8" width="2.5" height="2" rx="0.5" fill="#1d4ed8"/>
+                        <rect x="6" y="11.5" width="2" height="2" rx="0.5" fill="#1d4ed8"/>
+                        <rect x="9.5" y="11.5" width="2" height="2" rx="0.5" fill="#1d4ed8"/>
+                        <rect x="13" y="11.5" width="2" height="2" rx="0.5" fill="#1d4ed8"/>
+                        <rect x="16.5" y="11.5" width="2" height="2" rx="0.5" fill="#1d4ed8"/>
+                        <rect x="8" y="15" width="8" height="1.8" rx="0.9" fill="#1d4ed8"/>
+                    </svg>
+                `);
+            }
+
+            // 4. Now Nudge (Pilule lumineuse cyan/bleu)
+            if (k === 'now-nudge' || k.includes('nudge')) {
+                return wrap('bg-gradient-to-br from-[#0ea5e9] via-[#2563eb] to-[#06b6d4]', `
+                    <div class="w-[68%] h-[34%] rounded-full bg-white shadow-md flex items-center justify-center">
+                        <div class="w-[65%] h-[40%] rounded-full bg-gradient-to-r from-cyan-400 to-blue-600"></div>
+                    </div>
+                `);
+            }
+
+            // 5. Samsung Notes rouge (Traduction et résumé PDF)
+            if (k === 'pdf-notes' || k.includes('note') || k.includes('pdf')) {
+                return wrap('bg-gradient-to-b from-[#f43f5e] to-[#dc2626]', `
+                    <svg class="w-[58%] h-[58%] text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 3h9l4 4v12a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2z" fill="white"/>
+                        <path d="M15 3v4h4" fill="#fecdd3"/>
+                        <rect x="7.5" y="10" width="8" height="1.6" rx="0.8" fill="#dc2626"/>
+                        <rect x="7.5" y="13.5" width="6" height="1.6" rx="0.8" fill="#dc2626"/>
+                    </svg>
+                `);
+            }
+
+            // 6. Enregistreur vocal rouge (Comptes-rendus intelligents)
+            if (k === 'transcript-assist' || k.includes('compte-rendu') || k.includes('enregistreur')) {
+                return wrap('bg-gradient-to-b from-[#ef4444] to-[#b91c1c]', `
+                    <svg class="w-[62%] h-[62%] text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                        <line x1="5" y1="10" x2="5" y2="14"/>
+                        <line x1="8.5" y1="7" x2="8.5" y2="17"/>
+                        <line x1="12" y1="4.5" x2="12" y2="19.5"/>
+                        <line x1="15.5" y1="8" x2="15.5" y2="16"/>
+                        <line x1="19" y1="10.5" x2="19" y2="13.5"/>
+                    </svg>
+                `);
+            }
+
+            // 7. Google Gemini (Étoile 4 branches dégradée bleu/cyan/violet)
+            if (k === 'gemini' || k.includes('gemini')) {
+                return wrap('bg-white border border-slate-200', `
+                    <svg class="w-[64%] h-[64%]" viewBox="0 0 24 24" fill="none">
+                        <defs>
+                            <linearGradient id="gem-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#3b82f6"/>
+                                <stop offset="50%" stop-color="#8b5cf6"/>
+                                <stop offset="100%" stop-color="#ec4899"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M12 2C12.4 7.5 16.5 11.6 22 12C16.5 12.4 12.4 16.5 12 22C11.6 16.5 7.5 12.4 2 12C7.5 11.6 11.6 7.5 12 2Z" fill="url(#gem-grad)"/>
+                    </svg>
+                `);
+            }
+
+            // 8. Perplexity AI (Carré noir/anthracite avec prisme géométrique blanc)
+            if (k === 'perplexity' || k.includes('perplexity')) {
+                return wrap('bg-slate-900', `
+                    <svg class="w-[60%] h-[60%] text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="3" x2="12" y2="21"/>
+                        <polyline points="6 7 12 12 18 7"/>
+                        <polyline points="6 17 12 12 18 17"/>
+                        <rect x="6" y="7" width="12" height="10" rx="1"/>
+                    </svg>
+                `);
+            }
+
+            // 9. Scanner de documents (Anthracite avec cadre jaune/doré)
+            if (k === 'doc-scanner' || k.includes('scanner')) {
+                return wrap('bg-slate-700', `
+                    <svg class="w-[60%] h-[60%]" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 3H5a2 2 0 00-2 2v2"/>
+                        <path d="M17 3h2a2 2 0 012 2v2"/>
+                        <path d="M7 21H5a2 2 0 01-2-2v-2"/>
+                        <path d="M17 21h2a2 2 0 002-2v-2"/>
+                        <rect x="7" y="7" width="10" height="10" rx="1.5" stroke="#ffffff" stroke-width="1.8"/>
+                        <line x1="9" y1="11" x2="15" y2="11" stroke="#fbbf24" stroke-width="1.6"/>
+                    </svg>
+                `);
+            }
+
+            // 10. Assistant Web / Samsung Internet (Violet/Indigo avec anneau blanc)
+            if (k === 'web-assist' || k.includes('web') || k.includes('internet')) {
+                return wrap('bg-gradient-to-br from-[#6366f1] to-[#4338ca]', `
+                    <svg class="w-[62%] h-[62%] text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="6" fill="white" fill-opacity="0.2"/>
+                        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-28 12 12)" stroke="white" stroke-width="2"/>
+                    </svg>
+                `);
+            }
+
+            // 11. Entourer pour chercher (Google G multicolore)
+            if (k === 'circle-search' || k.includes('entourer') || k.includes('google')) {
+                return wrap('bg-white border border-slate-200', `
+                    <svg class="w-[58%] h-[58%]" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/>
+                        <path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.7 19.8 8.1 22 12 22z"/>
+                        <path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1C2.4 8.8 2 10.3 2 12s.4 3.2 1.1 4.6L6.4 14z"/>
+                        <path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 2.9 14.7 2 12 2 8.1 2 4.7 4.2 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"/>
+                    </svg>
+                `);
+            }
+
+            // 12. Notifications intelligentes (Cloche orange)
+            if (k === 'smart-notif' || k.includes('notification')) {
+                return wrap('bg-gradient-to-b from-[#fb923c] to-[#ea580c]', `
+                    <svg class="w-[58%] h-[58%] text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 01-3.46 0"/>
+                    </svg>
+                `);
+            }
+
+            // 13. Recherche (Loupe cyan/bleu clair)
+            if (k === 'smart-search' || k.includes('recherche')) {
+                return wrap('bg-gradient-to-br from-[#38bdf8] to-[#0ea5e9]', `
+                    <svg class="w-[58%] h-[58%] text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                        <circle cx="10.5" cy="10.5" r="5.5"/>
+                        <line x1="15" y1="15" x2="20" y2="20"/>
+                    </svg>
+                `);
+            }
+
+            // 14. Gomme audio (Onde sonore + gomme rose/framboise)
+            if (k === 'audio-eraser' || k.includes('gomme')) {
+                return wrap('bg-gradient-to-br from-[#f43f5e] to-[#be185d]', `
+                    <svg class="w-[62%] h-[62%] text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="5" y1="9" x2="5" y2="15"/>
+                        <line x1="9" y1="6" x2="9" y2="18"/>
+                        <line x1="13" y1="8" x2="13" y2="14"/>
+                        <rect x="13" y="14" width="7" height="5" rx="1.5" fill="white" stroke="none"/>
+                    </svg>
+                `);
+            }
+
+            // 15. Effaceur d'objets & Créer via un prompt (Fleur Galerie Samsung rose/violet/orange)
+            return wrap('bg-gradient-to-tr from-[#ec4899] via-[#d946ef] to-[#f97316]', `
+                <svg class="w-[62%] h-[62%] text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="6.5" r="2.7"/>
+                    <circle cx="17.2" cy="10.2" r="2.7"/>
+                    <circle cx="15.2" cy="16.4" r="2.7"/>
+                    <circle cx="8.8" cy="16.4" r="2.7"/>
+                    <circle cx="6.8" cy="10.2" r="2.7"/>
+                    <circle cx="12" cy="12" r="1.8" fill="#fdf2f8"/>
+                </svg>
+            `);
+        }
+
+        // =========================================================================
+        // 1. DATA: 4 PILIERS GALAXY AI & 17 FONCTIONNALITÉS OFFICIELLES
+        // =========================================================================
+        const galaxyPillars = [
+            {
+                id: 'communiquer',
+                title: 'Communiquer',
+                pillStyle: 'galaxy-border-pill-cyan',
+                features: [
+                    {
+                        id: 'call-assist',
+                        name: "Traduction d'appels",
+                        isNew: false,
+                        shortDesc: "Traduction vocale bidirectionnelle en temps réel pendant l'appel grâce à l'interprète intégré.",
+                        visualMockup: "Appel EN ↔ FR traduit en direct par l'interprète",
+                        b2bUseCase: "Un commercial négocie par téléphone avec un fournisseur ou client international en déplacement et échange naturellement grâce à la traduction vocale et écrite instantanée.",
+                        demoSteps: [
+                            "Lancez un appel téléphonique classique depuis l'application Téléphone Samsung.",
+                            "Appuyez sur « Assistant d'appel » > « Traduction instantanée » et choisissez la langue de votre interlocuteur.",
+                            "L'appel est traduit en temps réel grâce à l'interprète intégré, qui convertit instantanément la voix et affiche la transcription à l'écran pour les deux interlocuteurs."
+                        ],
+                        kpi: "0 barrière linguistique pendant vos appels internationaux"
+                    },
+                    {
+                        id: 'call-record-summary',
+                        name: "Enregistrement et résumé d'appels",
+                        isNew: false,
+                        shortDesc: "Enregistrez un appel important directement depuis l'interface d'appel, puis générez sa transcription et son résumé.",
+                        visualMockup: "Appel enregistré → Retrouvé dans Enregistreur vocal → Résumé",
+                        b2bUseCase: "Conservez une trace fiable d'un échange commercial clé et obtenez automatiquement les points essentiels sans prise de notes manuelle.",
+                        demoSteps: [
+                            "Dans l'interface d'appel, appuyez sur « Enregistrer » pour enregistrer la conversation.",
+                            "Retrouvez ensuite l'enregistrement directement dans l'application Enregistreur vocal Samsung.",
+                            "Appuyez sur « Résumer » pour obtenir instantanément la synthèse structurée de l'appel."
+                        ],
+                        kpi: "15 min gagnées sur le débriefing après chaque appel clé"
+                    },
+                    {
+                        id: 'call-filter',
+                        name: "Filtrage d'appels",
+                        isNew: true,
+                        shortDesc: "L'IA répond aux numéros inconnus à votre place, identifie le motif de l'appel et affiche la transcription en direct.",
+                        visualMockup: "« Bonjour, je souhaite valider le devis n°408… »",
+                        b2bUseCase: "En plein rendez-vous client, filtrez les appels entrants sans décrocher : repérez immédiatement une urgence client parmi le démarchage.",
+                        demoSteps: [
+                            "Lors d'un appel entrant inconnu, appuyez sur le bouton « Filtrage d'appels » sur l'écran.",
+                            "Galaxy AI interroge votre interlocuteur et retranscrit sa réponse en direct sur votre écran.",
+                            "Décidez de décrocher ou d'envoyer une réponse rapide générée en un clic."
+                        ],
+                        kpi: "100% de concentration préservée en RDV client"
+                    },
+                    {
+                        id: 'interpreter',
+                        name: "Interprète",
+                        isNew: false,
+                        shortDesc: "Mode conversation face-à-face avec affichage double écran (idéal sur Galaxy Z Fold ou smartphone) et mode écoute.",
+                        visualMockup: "Écran scindé face-à-face • 20 langues disponibles",
+                        b2bUseCase: "Sur un salon professionnel international ou lors d'une visite d'usine étrangère, dialoguez naturellement en face-à-face sans connexion réseau requise.",
+                        demoSteps: [
+                            "Ouvrez le panneau rapide et sélectionnez « Interprète ».",
+                            "Activez l'icône de retournement d'écran pour que chaque interlocuteur lise sa langue face à lui.",
+                            "Parlez tour à tour : la traduction vocale et écrite s'affiche instantanément."
+                        ],
+                        kpi: "Fonctionne hors-ligne grâce aux packs de langues embarqués"
+                    },
+                    {
+                        id: 'chat-assist',
+                        name: "Assistant messages",
+                        isNew: false,
+                        shortDesc: "Reformulation professionnelle, correction orthographique et traduction intégrée directement dans le clavier Samsung.",
+                        visualMockup: "Ton : Professionnel • « Suite à notre échange de ce matin… »",
+                        b2bUseCase: "Rédigez en 10 secondes un SMS ou message Teams/WhatsApp de confirmation de RDV au ton irréprochable depuis le parking client.",
+                        demoSteps: [
+                            "Saisissez vos idées brutes dans n'importe quelle messagerie (Mail, SMS, Teams, LinkedIn).",
+                            "Appuyez sur l'icône Galaxy AI du clavier Samsung et sélectionnez « Style d'écriture ».",
+                            "Choisissez le ton « Professionnel » ou « Poli » et insérez la proposition validée."
+                        ],
+                        kpi: "Réponses clients 3x plus rapides et sans fautes"
+                    },
+                    {
+                        id: 'now-nudge',
+                        name: "Now Nudge",
+                        isNew: true,
+                        shortDesc: "Suggestions contextuelles et proactives au bon moment selon votre agenda, vos messages et vos habitudes terrain.",
+                        visualMockup: "RDV Client dans 20 min • Ouvrir la fiche synthèse ?",
+                        b2bUseCase: "Avant d'entrer chez un prospect, Now Nudge détecte l'événement dans votre calendrier et vous propose en un geste le dernier PDF annoté et l'itinéraire.",
+                        demoSteps: [
+                            "Activez Now Nudge dans les paramètres Galaxy AI pour synchroniser Agenda, Notes et Messages.",
+                            "Lorsqu'un client demande vos disponibilités par message, Now Nudge affiche vos créneaux libres.",
+                            "Touchez la suggestion contextuelle pour insérer l'action sans changer d'application."
+                        ],
+                        kpi: "Jusqu'à 8 changements d'applications évités par heure"
+                    }
+                ]
+            },
+            {
+                id: 'travailler',
+                title: 'Travailler',
+                pillStyle: 'galaxy-border-pill-cyan',
+                features: [
+                    {
+                        id: 'pdf-notes',
+                        name: "Traduction et résumé PDF",
+                        isNew: false,
+                        shortDesc: "Importez un cahier des charges, un appel d'offres ou un contrat PDF pour en extraire une synthèse claire et traduite.",
+                        visualMockup: "Cahier des charges 42 pages → Synthèse en 5 puces",
+                        b2bUseCase: "Analysez un appel d'offres de 40 pages ou une fiche technique fournisseur dans le train juste avant une soutenance commerciale.",
+                        demoSteps: [
+                            "Ouvrez votre fichier PDF directement dans Samsung Notes.",
+                            "Touchez l'icône Galaxy AI et sélectionnez « Résumer » ou « Traduire ».",
+                            "Copiez la synthèse structurée en tête de note pour la partager avec votre équipe avant-vente."
+                        ],
+                        kpi: "Lecture d'appels d'offres divisée par 5"
+                    },
+                    {
+                        id: 'transcript-assist',
+                        name: "Comptes-rendus intelligents",
+                        isNew: false,
+                        shortDesc: "Enregistrement vocal multi-interlocuteurs avec diarisation (qui dit quoi), transcription intégrale et plan d'action.",
+                        visualMockup: "Interlocuteur 1 & 2 identifiés • Plan d'action CRM prêt",
+                        b2bUseCase: "Enregistrez vos réunions de découverte client et obtenez instantanément le compte-rendu structuré avec les prochaines étapes à copier dans votre CRM.",
+                        demoSteps: [
+                            "Lancez l'Enregistreur vocal Samsung pendant votre réunion (avec accord des participants).",
+                            "Appuyez sur « Transcrire » puis « Résumer » pour séparer les intervenants et extraire les actions.",
+                            "Exportez la note mise en forme par e-mail ou vers votre outil CRM."
+                        ],
+                        kpi: "45 min de saisie administrative économisées par jour"
+                    },
+                    {
+                        id: 'gemini',
+                        name: "Gemini",
+                        isNew: false,
+                        shortDesc: "Assistant IA conversationnel connecté aux applications Google & Samsung pour préparer vos argumentaires et plans d'action.",
+                        visualMockup: "« Prépare 5 questions de découverte pour ce prospect »",
+                        b2bUseCase: "Préparez votre approche commerciale avec Gemini sur la route du rendez-vous pour anticiper les objections sectorielles.",
+                        demoSteps: [
+                            "Maintenez le bouton latéral enfoncé pour invoquer Gemini.",
+                            "Échangez avec Gemini pour structurer votre stratégie de négociation et vos arguments.",
+                            "Demandez-lui de créer directement un brouillon d'e-mail ou une tâche dans votre agenda."
+                        ],
+                        kpi: "Un coach commercial disponible 24/7 en mains libres"
+                    },
+                    {
+                        id: 'perplexity',
+                        name: "Perplexity",
+                        isNew: true,
+                        shortDesc: "Moteur de recherche IA sourcé en temps réel pour mener une veille stratégique fiable sur vos prospects et marchés.",
+                        visualMockup: "Actualités financières & enjeux RSE sourcés (4 liens)",
+                        b2bUseCase: "Obtenez en 15 secondes les derniers résultats financiers, rachats ou projets d'investissement d'un compte clé avec sources vérifiables.",
+                        demoSteps: [
+                            "Ouvrez Perplexity sur votre terminal Galaxy avant votre rendez-vous.",
+                            "Interrogez l'IA sur l'actualité récente, les dirigeants et les défis du secteur de votre prospect.",
+                            "Cliquez sur les citations numérotées pour vérifier les articles sources."
+                        ],
+                        kpi: "Préparation de compte stratégique en moins de 2 minutes"
+                    },
+                    {
+                        id: 'doc-scanner',
+                        name: "Scanner de documents",
+                        isNew: true,
+                        shortDesc: "Numérisation intelligente qui redresse les perspectives, supprime les ombres et efface automatiquement les doigts.",
+                        visualMockup: "Bon de commande redressé • Ombres et doigts effacés",
+                        b2bUseCase: "Numérisez un bon de commande signé, une carte de visite ou un devis papier sur le coin d'un bureau avec un rendu digne d'un scanner de bureau.",
+                        demoSteps: [
+                            "Pointez l'appareil photo Samsung vers le document papier (un cadre jaune apparaît).",
+                            "Appuyez sur « Numériser » : l'IA corrige l'angle, les plis et retire vos doigts des bords.",
+                            "Enregistrez directement en PDF haute netteté prêt à envoyer au back-office."
+                        ],
+                        kpi: "Zéro ressaisie et archivage instantané depuis le terrain"
+                    }
+                ]
+            },
+            {
+                id: 'sinformer',
+                title: "S'informer",
+                pillStyle: 'galaxy-border-pill-dark',
+                features: [
+                    {
+                        id: 'web-assist',
+                        name: "Assistant Web",
+                        isNew: false,
+                        shortDesc: "Résume en points clés et traduit instantanément n'importe quelle page web, rapport annuel ou article de presse.",
+                        visualMockup: "Rapport annuel en ligne → 4 enjeux clés résumés",
+                        b2bUseCase: "Parcourez le site institutionnel et les communiqués de presse d'un prospect en quelques secondes dans l'ascenseur avant l'entretien.",
+                        demoSteps: [
+                            "Ouvrez la page web du client dans Samsung Internet.",
+                            "Touchez l'icône Galaxy AI dans la barre inférieure puis « Résumer ».",
+                            "Choisissez le format « Standard » ou « Détaillé » pour retenir l'essentiel."
+                        ],
+                        kpi: "Veille client express en 30 secondes chrono"
+                    },
+                    {
+                        id: 'circle-search',
+                        name: "Entourer pour chercher",
+                        isNew: false,
+                        shortDesc: "Un appui long sur la barre de navigation permet d'entourer n'importe quel élément à l'écran pour l'identifier.",
+                        visualMockup: "Produit concurrent entouré → Référence & fiche technique",
+                        b2bUseCase: "Sur le terrain ou en showroom, entourez un équipement concurrent, une référence pièce ou un QR code sur une photo pour obtenir ses caractéristiques.",
+                        demoSteps: [
+                            "Affichez une image, une vidéo ou un PDF contenant l'objet ou le texte à identifier.",
+                            "Maintenez le doigt sur le bouton Accueil et entourez l'élément avec le doigt ou le S Pen.",
+                            "Consultez immédiatement les résultats Google, tarifs et fiches techniques."
+                        ],
+                        kpi: "Identification produit instantanée sans quitter l'écran"
+                    },
+                    {
+                        id: 'smart-notif',
+                        name: "Notifications intelligentes",
+                        isNew: true,
+                        shortDesc: "Regroupe et synthétise les fils de notifications longs (e-mails, messageries d'équipe) par ordre de priorité.",
+                        visualMockup: "18 messages équipe → 1 synthèse prioritaire",
+                        b2bUseCase: "À la sortie d'un rendez-vous de 2 heures, lisez en un coup d'œil la synthèse des 25 alertes reçues sans vous noyer dans les fils de discussion.",
+                        demoSteps: [
+                            "Déroulez le volet des notifications sur votre écran de verrouillage ou d'accueil.",
+                            "Repérez les cartes regroupées portant le badge Galaxy AI.",
+                            "Lisez le résumé condensé et répondez uniquement aux messages critiques."
+                        ],
+                        kpi: "Gain de sérénité et tri immédiat des urgences"
+                    },
+                    {
+                        id: 'smart-search',
+                        name: "Recherche",
+                        isNew: true,
+                        shortDesc: "Recherche transverse en langage naturel dans vos photos, notes, fichiers PDF, messages et paramètres du téléphone.",
+                        visualMockup: "« Retrouve le devis signé avec Dupont la semaine dernière »",
+                        b2bUseCase: "Retrouvez instantanément la photo d'un tableau blanc prise il y a 3 mois ou un devis PDF simplement en décrivant son contenu.",
+                        demoSteps: [
+                            "Ouvrez la barre de recherche Finder ou Galerie sur votre Galaxy.",
+                            "Tapez ou dictez une requête naturelle (ex: « photo chantier façade bleue »).",
+                            "Accédez directement au fichier, à la note ou au paramètre correspondant."
+                        ],
+                        kpi: "Finies les recherches interminables dans vos dossiers"
+                    }
+                ]
+            },
+            {
+                id: 'creer',
+                title: 'Créer',
+                pillStyle: 'galaxy-border-pill-dark',
+                features: [
+                    {
+                        id: 'audio-eraser',
+                        name: "Gomme audio",
+                        isNew: false,
+                        shortDesc: "Isole et réduit les bruits parasites (vent, circulation, brouhaha de salon) dans vos vidéos enregistrées sur le terrain.",
+                        visualMockup: "Voix +100% • Bruit de chantier / vent -90%",
+                        b2bUseCase: "Enregistrez un témoignage client sur un salon bruyant ou une vidéo de diagnostic sur chantier tout en conservant une voix parfaitement intelligible.",
+                        demoSteps: [
+                            "Ouvrez votre vidéo dans la Galerie Samsung et appuyez sur l'icône Galaxy AI.",
+                            "L'IA sépare automatiquement les pistes : Voix, Vent, Foule, Bruit.",
+                            "Baissez le curseur « Bruit » ou « Vent » et enregistrez la vidéo nettoyée."
+                        ],
+                        kpi: "Vidéos terrain exploitables immédiatement sans micro externe"
+                    },
+                    {
+                        id: 'object-eraser',
+                        name: "Effaceur d'objets",
+                        isNew: false,
+                        shortDesc: "Supprime en un geste un élément gênant, un passant, un reflet ou un câble sur une photo et reconstitue l'arrière-plan.",
+                        visualMockup: "Véhicule / passant entouré → Supprimé proprement",
+                        b2bUseCase: "Valorisez une façade immobilière, un showroom ou une installation technique avant de l'intégrer dans votre proposition commerciale.",
+                        demoSteps: [
+                            "Ouvrez la photo dans la Galerie et touchez l'icône Galaxy AI.",
+                            "Entourez ou touchez l'objet indésirable (poubelle, passant, câble).",
+                            "Appuyez sur « Effacer » : l'IA générative comble la zone naturellement."
+                        ],
+                        kpi: "Visuels commerciaux propres en 5 secondes"
+                    },
+                    {
+                        id: 'prompt-create',
+                        name: "Créer via un prompt",
+                        isNew: true,
+                        shortDesc: "Générez des visuels sur mesure, schémas illustratifs ou mises en situation produit à partir d'une description textuelle.",
+                        visualMockup: "Prompt → Visuel d'illustration client généré",
+                        b2bUseCase: "Illustrez rapidement une idée d'aménagement, une couverture de présentation client ou un concept créatif lors d'un atelier de co-construction.",
+                        demoSteps: [
+                            "Appuyez sur l’icône Galaxy AI depuis la Galerie.",
+                            "Appuyez sur la partie « Créer » et décrivez le visuel souhaité.",
+                            "Insérez l'image générée directement dans votre support de présentation."
+                        ],
+                        kpi: "Supports visuels personnalisés sans attendre le studio"
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. DATA: USE CASES PAR VERTICALE MÉTIER
+        // =========================================================================
+        const verticalUseCases = [
+            {
+                id: 'uc-sales',
+                sector: 'Commerce & Force de vente terrain',
+                sectorIcon: 'briefcase',
+                accentGradient: 'from-blue-600 to-cyan-500',
+                title: 'Cycle complet de rendez-vous client : préparation, découverte et suivi CRM',
+                need: "Les commerciaux itinérants enchaînent 4 à 6 rendez-vous par jour et perdent un temps précieux entre la recherche d'infos prospect, la prise de notes et la mise à jour du CRM le soir.",
+                tools: ['Assistant Web', 'Now Nudge', 'Comptes-rendus intelligents', 'Assistant messages'],
+                steps: [
+                    "Avant le RDV : Assistant Web synthétise en 30 secondes les actualités stratégiques et pages clés du prospect.",
+                    "À l'arrivée : Now Nudge affiche automatiquement le dernier devis PDF et les points ouverts.",
+                    "Pendant l'échange : Comptes-rendus intelligents enregistre et extrait le plan d'action avec diarisation.",
+                    "En sortant : Assistant messages rédige le SMS/e-mail de remerciement récapitulatif en un clic."
+                ]
+            },
+            {
+                id: 'uc-btp',
+                sector: 'BTP & Industrie',
+                sectorIcon: 'hard-hat',
+                accentGradient: 'from-amber-600 to-orange-500',
+                title: 'Inspection de chantier, diagnostic vidéo et numérisation des bons de livraison',
+                need: "Sur chantier ou en usine, le bruit ambiant rend les vidéos inexploitables, les documents papier s'abîment et les anomalies techniques doivent être documentées rapidement.",
+                tools: ['Gomme audio', "Effaceur d'objets", 'Scanner de documents', 'Entourer pour chercher'],
+                steps: [
+                    "Sur zone bruyante : Gomme audio isole la voix du conducteur de travaux en supprimant le bruit des engins.",
+                    "Identification pièce : Entourer pour chercher identifie une référence de vanne ou moteur sur photo.",
+                    "Preuve visuelle : Effaceur d'objets nettoie les éléments parasites sur la photo d'avancement client.",
+                    "Traçabilité : Scanner de documents numérise les bons de livraison signés en PDF propre."
+                ]
+            },
+            {
+                id: 'uc-health',
+                sector: 'Santé & Médical',
+                sectorIcon: 'stethoscope',
+                accentGradient: 'from-emerald-600 to-teal-500',
+                title: 'Visites médicales, synthèse de littérature clinique et accueil multilingue',
+                need: "Les délégués médicaux et équipes soignantes doivent assimiler des études cliniques complexes et communiquer avec des patients ou praticiens internationaux dans un cadre sécurisé.",
+                tools: ['Traduction et résumé PDF', 'Interprète', 'Comptes-rendus intelligents'],
+                steps: [
+                    "Préparation visite : Traduction et résumé PDF extrait les conclusions d'une étude clinique de 30 pages.",
+                    "Accueil patient/praticien étranger : Interprète assure le dialogue face-à-face en 20 langues.",
+                    "Débriefing : Comptes-rendus intelligents structure les retours praticiens pour le reporting médical."
+                ]
+            },
+            {
+                id: 'uc-retail',
+                sector: 'Immobilier & Retail',
+                sectorIcon: 'building-2',
+                accentGradient: 'from-purple-600 to-pink-500',
+                title: 'Valorisation de biens sur place, signature de mandats et clientèle internationale',
+                need: "Lors des visites de biens ou en boutique premium, les conseillers doivent sublimer les visuels sur place, faire signer les documents et accompagner des acheteurs étrangers.",
+                tools: ["Effaceur d'objets", 'Scanner de documents', 'Interprète', 'Créer via un prompt'],
+                steps: [
+                    "Visite du bien : Effaceur d'objets retire les cartons, câbles ou véhicules garés devant la façade.",
+                    "Projection client : Créer via un prompt génère une piste d'aménagement intérieur à montrer au client.",
+                    "Clientèle internationale : Interprète facilite la négociation en direct lors de la visite.",
+                    "Closing : Scanner de documents numérise l'offre d'achat signée pour envoi immédiat au notaire."
+                ]
+            },
+            {
+                id: 'uc-finance',
+                sector: 'Conseil & Finance',
+                sectorIcon: 'landmark',
+                accentGradient: 'from-slate-800 to-blue-700',
+                title: 'Due diligence express, synthèse de comités et gestion des priorités en mobilité',
+                need: "Les consultants et banquiers d'affaires jonglent entre des rapports financiers volumineux, des appels internationaux et des dizaines de sollicitations urgentes.",
+                tools: ['Assistant Web', 'Traduction et résumé PDF', "Résumé et traduction d'appels", 'Notifications intelligentes'],
+                steps: [
+                    "Veille financière : Assistant Web résume les communiqués de résultats trimestriels en 4 points.",
+                    "Analyse contrat : Traduction et résumé PDF synthétise les clauses clés d'un protocole d'accord.",
+                    "Call international : Résumé et traduction d'appels traduit en direct et génère le mémo d'appel.",
+                    "Sortie de comité : Notifications intelligentes condense les fils de messages prioritaires."
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 3. DATA: DIAGNOSTIC TERMINAL, TERMINAUX PHARES & MATRICE DÉCEMBRE 2026
+        // =========================================================================
+        const deviceNeedsOptions = [
+            {
+                id: 'local_ai',
+                label: 'IA en local',
+                desc: 'Galaxy AI complet sur le terminal et confidentialité Samsung Knox dès le Galaxy S26 FE.',
+                tier: 's26fe',
+                icon: 'lock'
+            },
+            {
+                id: 'fold_tablet',
+                label: 'Multitâches et grand écran',
+                desc: 'Confort de lecture PDF, fenêtres multiples et présentation client sur les gammes Z.',
+                tier: 'foldable',
+                icon: 'tablet'
+            },
+            {
+                id: 'rugged',
+                label: 'Smartphone terrain',
+                desc: 'Galaxy S26 FE équipé d’une coque renforcée pour un usage terrain durci avec toute la puissance Galaxy AI.',
+                tier: 'rugged',
+                icon: 'shield'
+            }
+        ];
+
+        const deviceBenchmarks = [
+            {
+                name: 'Galaxy S26 FE',
+                badge: 'Le Standard B2B Recommandé',
+                badgeStyle: 'bg-cyan-100 text-cyan-900',
+                aiTier: 'Porte d’entrée Galaxy AI Complet & IA Locale',
+                highlight: 'Accès intégral aux 4 piliers (Résumé appels, Interprète, Notes/PDF, Gomme audio) et IA en local.',
+                idealFor: 'Le meilleur ROI pour généraliser la productivité Galaxy AI sur vos forces commerciales et collaborateurs nomades.',
+                borderClass: 'border-cyan-400 ring-2 ring-cyan-400/20'
+            },
+            {
+                name: 'Galaxy S26 / S26+',
+                badge: 'Équilibre Mobilité & Performance',
+                badgeStyle: 'bg-blue-100 text-blue-900',
+                aiTier: 'NPU Nouvelle Génération & Format Compact/Plus',
+                highlight: 'Exécution ultra-rapide des modèles IA en local, autonomie longue durée et finesse idéale en déplacement quotidien.',
+                idealFor: 'Commerciaux itinérants, consultants et managers recherchant rapidité et légèreté.',
+                borderClass: 'border-blue-300'
+            },
+            {
+                name: 'Galaxy S26 Ultra',
+                badge: 'L’Excellence Terrain & S Pen',
+                badgeStyle: 'bg-indigo-100 text-indigo-900',
+                aiTier: 'Galaxy AI Pro + Stylet S Pen Intégré',
+                highlight: 'Prise de notes instantanée transformée par l’IA, écran antireflet haute lisibilité en extérieur et puissance maximale.',
+                idealFor: 'Commerciaux grands comptes, ingénieurs d’affaires et dirigeants signant leurs contrats sur le terrain.',
+                borderClass: 'border-indigo-300'
+            },
+            {
+                name: 'Galaxy Z Fold8 / Z Fold8 Ultra',
+                badge: 'Station de Travail Mobile',
+                badgeStyle: 'bg-purple-100 text-purple-900',
+                aiTier: 'Multitâche 3 Fenêtres, DeX & Double Écran',
+                highlight: 'Écran pliable immersif pour présenter des offres, mode Interprète double écran face-à-face et productivité PC avec Samsung DeX.',
+                idealFor: 'Direction générale, consultants et commerciaux en rendez-vous client face-à-face.',
+                borderClass: 'border-purple-300'
+            }
+        ];
+
+        const matrixColumns = [
+            'A18 / A17',
+            'A55 / A54 / A36 / A35 / A34 / A26',
+            'A56',
+            'A57 / A37 / A27',
+            'XCover7 Pro',
+            'S24 Series / S24 FE',
+            'S25 Series / S25 FE',
+            'S26 Series / S26 FE',
+            'Z Fold7 / Z Flip7',
+            'Z Fold8 / Z Fold8 Ultra / Z Flip8',
+            'Tab Active5 Pro',
+            'Tab S10 Lite / Tab S10 FE/FE+ / Tab S9 FE/FE+',
+            'Tab S8 Series / Tab S9 Series',
+            'Tab S10, S11, S12 Series'
+        ];
+
+        // Exact reproduction of the December 2026 Galaxy AI matrix slide
+        const matrixRows = [
+            // Pilier 1: Communiquer
+            { pillar: 'Communiquer', pillarColor: 'bg-sky-50 text-sky-900', feature: "Résumé et traduction d'appels instantanée", icon: 'phone-call', iconBg: 'bg-emerald-500', support: [0,0,0,0,0, 1,1,1,1,1, 0,0,1,1] },
+            { pillar: 'Communiquer', pillarColor: 'bg-sky-50 text-sky-900', feature: "Filtrage d'appels", icon: 'phone-incoming', iconBg: 'bg-emerald-500', support: [0,0,0,0,0, 1,1,1,1,1, 0,0,1,1] },
+            { pillar: 'Communiquer', pillarColor: 'bg-sky-50 text-sky-900', feature: "Interprète", icon: 'languages', iconBg: 'bg-sky-500', support: [0,0,0,0,0, 1,1,1,1,1, 0,0,1,1] },
+            { pillar: 'Communiquer', pillarColor: 'bg-sky-50 text-sky-900', feature: "Assistant Message", icon: 'message-square-text', iconBg: 'bg-blue-600', support: [0,0,0,0,0, 1,1,1,1,1, 0,0,1,1] },
+            { pillar: 'Communiquer', pillarColor: 'bg-sky-50 text-sky-900', feature: "Now Nudge", icon: 'bell-ring', iconBg: 'bg-cyan-500', support: [0,0,0,0,0, 0,1,1,1,1, 0,0,0,0] },
+
+            // Pilier 2: Travailler
+            { pillar: 'Travailler', pillarColor: 'bg-orange-50 text-orange-950', feature: "Assistant Notes (enregistre, retranscrit, résumé et formate)", icon: 'file-text', iconBg: 'bg-red-500', support: [0,0,0,0,0, 1,1,1,1,1, 0,0,1,1] },
+            { pillar: 'Travailler', pillarColor: 'bg-orange-50 text-orange-950', feature: "PDF : Traduction et résumé", icon: 'file-check', iconBg: 'bg-red-500', support: [0,0,0,0,0, 1,1,1,1,1, 0,0,1,1] },
+            { pillar: 'Travailler', pillarColor: 'bg-orange-50 text-orange-950', feature: "Transcription et traduction", icon: 'audio-lines', iconBg: 'bg-red-600', support: [0,0,0,1,0, 1,1,1,1,1, 0,0,1,1] },
+            { pillar: 'Travailler', pillarColor: 'bg-orange-50 text-orange-950', feature: "Résumé", icon: 'list-checks', iconBg: 'bg-red-600', support: [0,0,0,0,0, 1,1,1,1,1, 0,0,1,1] },
+
+            // Pilier 3: S'informer
+            { pillar: "S'informer", pillarColor: 'bg-emerald-50 text-emerald-950', feature: "Gemini : Connexion IA aux apps / Gemini Live", icon: 'sparkles', iconBg: 'bg-indigo-600', support: [1,1,1,1,1, 1,1,1,1,1, 1,1,1,1] },
+            { pillar: "S'informer", pillarColor: 'bg-emerald-50 text-emerald-950', feature: "Assistant Web (résumé, traduction)", icon: 'globe', iconBg: 'bg-indigo-500', support: [0,0,0,0,0, 1,1,1,1,1, 0,0,1,1] },
+            { pillar: "S'informer", pillarColor: 'bg-emerald-50 text-emerald-950', feature: "Entourer pour chercher avec Google", icon: 'scan-search', iconBg: 'bg-blue-500', support: [1,1,1,1,1, 1,1,1,1,1, 1,1,1,1] },
+
+            // Pilier 4: Créer
+            { pillar: 'Créer', pillarColor: 'bg-purple-50 text-purple-950', feature: "Gomme audio", icon: 'volume-x', iconBg: 'bg-rose-500', support: [0,0,0,0,0, 1,1,1,1,1, 0,0,0,1] },
+            { pillar: 'Créer', pillarColor: 'bg-purple-50 text-purple-950', feature: "Effaceur d'objets", icon: 'eraser', iconBg: 'bg-fuchsia-600', support: [0,1,1,1,1, 1,1,1,1,1, 1,1,1,1] },
+            { pillar: 'Créer', pillarColor: 'bg-purple-50 text-purple-950', feature: "Création via prompt", icon: 'wand-sparkles', iconBg: 'bg-purple-600', support: [0,0,0,0,0, 1,1,1,1,1, 0,0,1,1] }
+        ];
+
+        let selectedDeviceNeeds = new Set(['local_ai']);
+
+        // =========================================================================
+        // STATE & INITIALIZATION
+        // =========================================================================
+        let activeTab = 'prompts';
+        let activeVertical = 'Tous';
+        let activePromptCategory = 'Tous';
+        let isMemoExpanded = true;
+        let promptValues = {}; // Stores live variable inputs per prompt
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render all 4-star Galaxy AI SVG emblems across the page
+            document.querySelectorAll('[data-galaxy-stars]').forEach(el => {
+                const uid = 'emblem-' + Math.random().toString(36).slice(2, 7);
+                el.innerHTML = getGalaxyStarsSVG(uid);
+            });
+
+            // Initialize prompt state with defaults
+            salesPrompts.forEach(p => {
+                promptValues[p.id] = {};
+                p.variables.forEach(v => {
+                    promptValues[p.id][v.key] = '';
+                });
+            });
+
+            renderPromptCategories();
+            renderPrompts();
+            renderPillarsMemo();
+            renderVerticalFilters();
+            renderVerticalCards();
+            renderDeviceWizard();
+            renderDeviceBenchmarks();
+            renderCompatibilityMatrix();
+            lucide.createIcons();
+        });
+
+        // =========================================================================
+        // NAVIGATION TABS
+        // =========================================================================
+        function switchTab(tabId) {
+            activeTab = tabId;
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+                const badge = btn.querySelector('span.rounded-md');
+                if (badge && btn.id === 'nav-prompts') {
+                    badge.className = 'ml-0.5 px-1.5 py-0.5 text-[10px] font-bold bg-cyan-100 text-cyan-800 rounded-md';
+                }
+            });
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+            if (tabId === 'prompts') {
+                const badge = activeBtn.querySelector('span.rounded-md');
+                if (badge) badge.className = 'ml-0.5 px-1.5 py-0.5 text-[10px] font-bold bg-white/25 text-white rounded-md';
+            }
+
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // RENDER COMPACT MEMO: 4 PILIERS GALAXY AI (IN USE CASES TAB)
+        // =========================================================================
+        function togglePillarsMemo() {
+            isMemoExpanded = !isMemoExpanded;
+            const body = document.getElementById('pillars-memo-body');
+            const label = document.getElementById('memo-toggle-label');
+            const icon = document.getElementById('memo-toggle-icon');
+            const filterWrap = document.getElementById('memo-new-filter-wrap');
+
+            if (isMemoExpanded) {
+                body.classList.remove('hidden');
+                filterWrap.classList.remove('hidden');
+                label.textContent = 'Replier';
+                icon.setAttribute('data-lucide', 'chevron-up');
+            } else {
+                body.classList.add('hidden');
+                filterWrap.classList.add('hidden');
+                label.textContent = 'Afficher les outils';
+                icon.setAttribute('data-lucide', 'chevron-down');
+            }
+            lucide.createIcons();
+        }
+
+        function renderPillarsMemo() {
+            const container = document.getElementById('pillars-container');
+            const onlyNew = document.getElementById('filter-new-toggle')?.checked || false;
+
+            container.innerHTML = galaxyPillars.map(pillar => {
+                const filteredFeatures = pillar.features.filter(f => !onlyNew || f.isNew);
+
+                return `
+                    <div class="bg-slate-50/70 rounded-2xl p-3 border border-slate-200/80 flex flex-col">
+                        <div class="${pillar.pillStyle} py-1.5 px-3 text-center shadow-2xs mb-2.5">
+                            <h3 class="font-display font-extrabold text-xs sm:text-sm text-slate-900 tracking-tight">${pillar.title}</h3>
+                        </div>
+
+                        <div class="space-y-1.5 flex-1">
+                            ${filteredFeatures.length === 0 ? `
+                                <div class="py-3 text-center text-[11px] text-slate-400">Aucune nouveauté dans ce pilier</div>
+                            ` : filteredFeatures.map(feat => `
+                                <button type="button" onclick="openFeatureModal('${pillar.id}', '${feat.id}')"
+                                    class="w-full group bg-white hover:bg-blue-50/70 rounded-xl px-2.5 py-2 border border-slate-200/75 hover:border-blue-300 transition-all flex items-center justify-between gap-2 text-left shadow-2xs">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <div class="group-hover:scale-105 transition-transform">
+                                            ${getAppIconHTML(feat.id, 'w-7 h-7')}
+                                        </div>
+                                        <span class="font-semibold text-xs text-slate-800 group-hover:text-blue-700 truncate">${feat.name}</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        ${feat.isNew ? `
+                                            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-slate-200/80 text-slate-700">
+                                                <span class="w-1 h-1 rounded-full bg-amber-500"></span>New 2026
+                                            </span>
+                                        ` : ''}
+                                        <i data-lucide="play-circle" class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600"></i>
+                                    </div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function openFeatureModal(pillarId, featureId) {
+            const pillar = galaxyPillars.find(p => p.id === pillarId);
+            const feat = pillar.features.find(f => f.id === featureId);
+            if (!feat) return;
+
+            const content = `
+                <div class="flex items-center gap-3.5 mb-4">
+                    ${getAppIconHTML(feat.id, 'w-14 h-14')}
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Pilier : ${pillar.title}</span>
+                            ${feat.isNew ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> New 2026</span>` : ''}
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mt-0.5">${feat.name}</h3>
+                    </div>
+                </div>
+
+                <!-- Visual Device Screen Simulation Banner -->
+                <div class="bg-slate-900 text-white rounded-2xl p-4 mb-4 border border-slate-800 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white p-1 shrink-0">${getGalaxyStarsSVG('modal-' + feat.id)}</div>
+                    <div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Aperçu écran Galaxy AI</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-100 mt-0.5">${feat.visualMockup}</div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 mb-5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Cas d'usage Commercial B2B</div>
+                    <p class="text-sm text-slate-700 leading-relaxed">${feat.b2bUseCase}</p>
+                </div>
+
+                <div class="mb-5">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Démonstration rapide en 3 étapes</h4>
+                    <div class="space-y-2.5">
+                        ${feat.demoSteps.map((step, idx) => `
+                            <div class="flex items-start gap-3 bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                                <span class="w-6 h-6 rounded-full galaxy-gradient-bg text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${step}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-gradient-to-r from-cyan-50 to-blue-50 border border-blue-100">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="zap" class="w-5 h-5 text-blue-600 shrink-0"></i>
+                        <div>
+                            <div class="text-[11px] font-semibold text-blue-700 uppercase">Impact Productivité</div>
+                            <div class="text-sm font-bold text-slate-900">${feat.kpi}</div>
+                        </div>
+                    </div>
+                    <button onclick="closeModal('feature-modal')" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors shrink-0">
+                        Compris
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('feature-modal-content').innerHTML = content;
+            const modal = document.getElementById('feature-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // RENDER SECTION 2: USE CASES PAR VERTICALE MÉTIER
+        // =========================================================================
+        function renderVerticalFilters() {
+            const sectors = ['Toutes les verticales', ...new Set(verticalUseCases.map(u => u.sector))];
+            const container = document.getElementById('vertical-filters');
+            const currentSelection = activeVertical === 'Tous' ? 'Toutes les verticales' : activeVertical;
+
+            container.innerHTML = sectors.map(sec => `
+                <button onclick="setVerticalFilter('${sec.replace(/'/g, "\\'")}')"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all border ${
+                        currentSelection === sec
+                        ? 'galaxy-gradient-bg text-white border-transparent shadow-sm'
+                        : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300'
+                    }">
+                    ${sec}
+                </button>
+            `).join('');
+        }
+
+        function setVerticalFilter(sector) {
+            activeVertical = sector === 'Toutes les verticales' ? 'Tous' : sector;
+            renderVerticalFilters();
+            renderVerticalCards();
+        }
+
+        function renderVerticalCards() {
+            const container = document.getElementById('vertical-cards-container');
+            const list = activeVertical === 'Tous'
+                ? verticalUseCases
+                : verticalUseCases.filter(u => u.sector === activeVertical);
+
+            container.innerHTML = list.map(uc => `
+                <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-samsung hover:shadow-samsung-hover transition-all flex flex-col justify-between">
+                    <div>
+                        <!-- Illustrated Visual Header Banner -->
+                        <div class="bg-gradient-to-r ${uc.accentGradient} px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold">
+                                <span class="w-7 h-7 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center">
+                                    <i data-lucide="${uc.sectorIcon}" class="w-4 h-4 text-white"></i>
+                                </span>
+                                ${uc.sector}
+                            </span>
+                        </div>
+
+                        <div class="p-6">
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-3">
+                                ${uc.title}
+                            </h3>
+
+                            <!-- Besoin métier -->
+                            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 mb-4">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Enjeu & Besoin Métier</span>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${uc.need}</p>
+                            </div>
+
+                            <!-- Visual Chain of Official Galaxy AI App Icons -->
+                            <div class="mb-5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2.5">Chaîne d'outils Galaxy AI mobilisée</span>
+                                <div class="flex flex-wrap items-center gap-2 bg-slate-50/80 p-3 rounded-2xl border border-slate-200/70">
+                                    ${uc.tools.map((tool, i) => `
+                                        <div class="inline-flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                                            ${getAppIconHTML(tool, 'w-6 h-6')}
+                                            <span class="text-xs font-bold text-slate-800">${tool}</span>
+                                        </div>
+                                        ${i < uc.tools.length - 1 ? `<i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>` : ''}
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Déroulé étape par étape -->
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2.5">Workflow opérationnel</span>
+                                <ol class="space-y-2">
+                                    ${uc.steps.map((st, index) => `
+                                        <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                                            <span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${index + 1}</span>
+                                            <span class="leading-relaxed">${st}</span>
+                                        </li>
+                                    `).join('')}
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // RENDER SECTION 1: BOÎTE À PROMPTS DYNAMIQUE
+        // =========================================================================
+        function renderPromptCategories() {
+            const categories = ['Tous', ...new Set(salesPrompts.map(p => p.category))];
+            const container = document.getElementById('prompt-categories');
+
+            container.innerHTML = categories.map(cat => `
+                <button onclick="setPromptCategory('${cat.replace(/'/g, "\\'")}')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border ${
+                        activePromptCategory === cat
+                        ? 'galaxy-gradient-bg text-white border-transparent shadow-sm'
+                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                    }">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function setPromptCategory(cat) {
+            activePromptCategory = cat;
+            renderPromptCategories();
+            renderPrompts();
+        }
+
+        function filterPrompts() {
+            renderPrompts();
+        }
+
+        function getFormattedPromptHTML(promptObj) {
+            let text = promptObj.template;
+            promptObj.variables.forEach(v => {
+                const userVal = promptValues[promptObj.id]?.[v.key]?.trim();
+                const displayVal = userVal
+                    ? `<span class="bg-blue-100 text-blue-900 font-semibold px-1.5 py-0.5 rounded">${escapeHtml(userVal)}</span>`
+                    : `<span class="bg-amber-100 text-amber-900 font-semibold px-1.5 py-0.5 rounded">${escapeHtml(v.defaultValue)}</span>`;
+                text = text.replaceAll(`{${v.key}}`, displayVal);
+            });
+            return text.replace(/\n/g, '<br>');
+        }
+
+        function getPlainPromptText(promptObj) {
+            let text = promptObj.template;
+            promptObj.variables.forEach(v => {
+                const userVal = promptValues[promptObj.id]?.[v.key]?.trim();
+                text = text.replaceAll(`{${v.key}}`, userVal || v.defaultValue);
+            });
+            return text;
+        }
+
+        function updatePromptVariable(promptId, varKey, value) {
+            if (!promptValues[promptId]) promptValues[promptId] = {};
+            promptValues[promptId][varKey] = value;
+
+            const promptObj = salesPrompts.find(p => p.id === promptId);
+            const previewEl = document.getElementById(`prompt-preview-${promptId}`);
+            if (promptObj && previewEl) {
+                previewEl.innerHTML = getFormattedPromptHTML(promptObj);
+            }
+        }
+
+        function resetPromptVariables(promptId) {
+            const promptObj = salesPrompts.find(p => p.id === promptId);
+            if (!promptObj) return;
+            promptObj.variables.forEach(v => {
+                promptValues[promptId][v.key] = '';
+                const input = document.getElementById(`input-${promptId}-${v.key}`);
+                if (input) input.value = '';
+            });
+            updatePromptVariable(promptId, '', '');
+        }
+
+        function copyPromptToClipboard(promptId) {
+            const promptObj = salesPrompts.find(p => p.id === promptId);
+            if (!promptObj) return;
+            const plainText = getPlainPromptText(promptObj);
+
+            const textarea = document.createElement('textarea');
+            textarea.value = plainText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Prompt personnalisé copié dans le presse-papiers !');
+                const btn = document.getElementById(`copy-btn-${promptId}`);
+                if (btn) {
+                    const originalHTML = btn.innerHTML;
+                    btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Copié !</span>`;
+                    btn.classList.add('bg-emerald-600');
+                    lucide.createIcons();
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.classList.remove('bg-emerald-600');
+                        lucide.createIcons();
+                    }, 2000);
+                }
+            } catch (err) {
+                showToast('Impossible de copier automatiquement.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function renderPrompts() {
+            const container = document.getElementById('prompts-container');
+            const query = (document.getElementById('prompt-search-input')?.value || '').toLowerCase().trim();
+
+            const filtered = salesPrompts.filter(p => {
+                const matchesCat = activePromptCategory === 'Tous' || p.category === activePromptCategory;
+                const matchesQuery = !query ||
+                    p.title.toLowerCase().includes(query) ||
+                    p.idealFor.toLowerCase().includes(query) ||
+                    p.category.toLowerCase().includes(query) ||
+                    p.template.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-200">
+                        <i data-lucide="search-x" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
+                        <h3 class="font-display font-bold text-slate-800">Aucun prompt trouvé</h3>
+                        <p class="text-sm text-slate-500 mt-1">Essayez avec un autre mot-clé ou réinitialisez les filtres de catégorie.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = filtered.map(p => `
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-samsung flex flex-col justify-between">
+                    <div>
+                        <!-- Header -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">
+                                ${p.category}
+                            </span>
+                        </div>
+
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2">${p.title}</h3>
+                        <div class="flex items-start gap-2 bg-indigo-50/70 border border-indigo-100 rounded-xl px-3 py-2 mb-4">
+                            <i data-lucide="target" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
+                            <p class="text-xs text-slate-700 leading-relaxed"><strong class="text-indigo-900">Idéal pour :</strong> ${p.idealFor}</p>
+                        </div>
+
+                        <!-- Dynamic Variables Inputs -->
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 mb-4">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
+                                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-blue-600"></i>
+                                    Variables personnalisables
+                                </span>
+                                <button onclick="resetPromptVariables('${p.id}')" class="text-[11px] font-semibold text-slate-400 hover:text-slate-700 transition-colors">
+                                    Réinitialiser
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                ${p.variables.map(v => `
+                                    <div class="${p.variables.length % 2 === 1 && v === p.variables[p.variables.length - 1] ? 'sm:col-span-2' : ''}">
+                                        <label for="input-${p.id}-${v.key}" class="block text-[11px] font-semibold text-slate-600 mb-1">${v.label}</label>
+                                        <input type="text"
+                                            id="input-${p.id}-${v.key}"
+                                            value="${escapeHtml(promptValues[p.id]?.[v.key] || '')}"
+                                            oninput="updatePromptVariable('${p.id}', '${v.key}', this.value)"
+                                            placeholder="${v.placeholder}"
+                                            class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Live Prompt Preview inside sleek Galaxy Frame -->
+                        <div class="mb-5">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                    <span class="w-3.5 h-3.5 inline-flex items-center justify-center">${getGalaxyStarsSVG('prm-' + p.id)}</span>
+                                    Aperçu écran prompt IA prêt à coller
+                                </span>
+                            </div>
+                            <div id="prompt-preview-${p.id}" class="p-4 rounded-2xl bg-slate-900 text-slate-100 text-xs sm:text-[13px] leading-relaxed font-mono overflow-x-auto border border-slate-800 shadow-inner">
+                                ${getFormattedPromptHTML(p)}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Copy Action -->
+                    <div class="shrink-0">
+                        <button id="copy-btn-${p.id}" onclick="copyPromptToClipboard('${p.id}')"
+                            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white galaxy-gradient-bg hover:opacity-95 shadow-sm transition-all">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Copier le prompt</span>
+                        </button>
+
+                        <!-- Generate with Gemini Action -->
+                        <button id="gemini-btn-${p.id}" onclick="generatePromptWithGemini('${p.id}')"
+                            class="mt-2.5 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 bg-white border-2 border-blue-200 hover:border-blue-400 hover:bg-blue-50/60 shadow-2xs transition-all">
+                            <span class="w-4 h-4 inline-flex items-center justify-center">${getGalaxyStarsSVG('gbtn-' + p.id)}</span>
+                            <span>Générer la réponse avec Gemini</span>
+                        </button>
+                    </div>
+
+                    <!-- Gemini Live Response Output -->
+                    <div id="gemini-response-wrap-${p.id}" class="hidden mt-3 rounded-2xl border border-blue-200 bg-gradient-to-b from-blue-50/60 to-white p-4 shadow-inner">
+                        <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-blue-100">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-800">
+                                <span class="w-4 h-4 inline-flex items-center justify-center">${getGalaxyStarsSVG('gres-' + p.id)}</span>
+                                Réponse générée par Gemini
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="copyGeminiResponse('${p.id}')"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
+                                    <i data-lucide="copy" class="w-3 h-3"></i> Copier
+                                </button>
+                                <button type="button" onclick="document.getElementById('gemini-response-wrap-${p.id}').classList.add('hidden')"
+                                    class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors" title="Fermer">
+                                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="gemini-response-content-${p.id}" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-wrap max-h-96 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // GEMINI API INTEGRATION (GENERATION DIRECTE DEPUIS LA BOÎTE À PROMPTS)
+        // =========================================================================
+        async function fetchGeminiWithBackoff(url, payload, retries = 3, delay = 1000) {
+            for (let attempt = 0; attempt <= retries; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) {
+                        if ((response.status === 429 || response.status >= 500) && attempt < retries) {
+                            await new Promise(res => setTimeout(res, delay * Math.pow(2, attempt)));
+                            continue;
+                        }
+                        throw new Error(`Erreur API (${response.status})`);
+                    }
+                    return await response.json();
+                } catch (err) {
+                    if (attempt === retries) throw err;
+                    await new Promise(res => setTimeout(res, delay * Math.pow(2, attempt)));
+                }
+            }
+        }
+
+        async function generatePromptWithGemini(promptId) {
+            const promptObj = salesPrompts.find(p => p.id === promptId);
+            if (!promptObj) return;
+
+            const userQuery = getPlainPromptText(promptObj);
+            const btn = document.getElementById(`gemini-btn-${promptId}`);
+            const wrap = document.getElementById(`gemini-response-wrap-${promptId}`);
+            const contentEl = document.getElementById(`gemini-response-content-${promptId}`);
+
+            if (!btn || !wrap || !contentEl) return;
+
+            const originalBtnHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-wait');
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin text-blue-600"></i><span>Génération en cours...</span>`;
+            wrap.classList.remove('hidden');
+            contentEl.innerHTML = `<div class="flex items-center gap-2 text-blue-700 text-xs font-medium py-2"><i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Gemini rédige votre réponse personnalisée...</span></div>`;
+            lucide.createIcons();
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: "Tu es un assistant commercial B2B senior expert des solutions Samsung Enterprise (Galaxy AI, Knox, DeX, gammes Galaxy S/Z/A et durcis). Réponds de manière structurée, claire, professionnelle et directement exploitable en rendez-vous client." }]
+                }
+            };
+
+            try {
+                const result = await fetchGeminiWithBackoff(apiUrl, payload);
+                const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) {
+                    contentEl.textContent = text;
+                } else {
+                    contentEl.innerHTML = `<span class="text-amber-700 text-xs font-medium">Aucune réponse n'a pu être générée. Veuillez réessayer.</span>`;
+                }
+            } catch (error) {
+                contentEl.innerHTML = `<span class="text-rose-600 text-xs font-medium">Une erreur est survenue lors de l'appel à Gemini. Vérifiez votre connexion et réessayez.</span>`;
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'cursor-wait');
+                btn.innerHTML = originalBtnHTML;
+                lucide.createIcons();
+            }
+        }
+
+        function copyGeminiResponse(promptId) {
+            const contentEl = document.getElementById(`gemini-response-content-${promptId}`);
+            if (!contentEl) return;
+            const text = contentEl.innerText || contentEl.textContent || '';
+            if (!text.trim()) return;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Réponse Gemini copiée dans le presse-papiers !');
+            } catch (err) {
+                showToast('Impossible de copier automatiquement.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // =========================================================================
+        // UTILITIES (MODALS, TOAST, ESCAPE HTML)
+        // =========================================================================
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal on backdrop click or Escape key
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'feature-modal') closeModal('feature-modal');
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal('feature-modal');
+            }
+        });
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // =========================================================================
+        // RENDER SECTION 5: DIAGNOSTIC TERMINAL & MATRICE COMPATIBILITÉ 2026
+        // =========================================================================
+        function toggleDeviceNeed(needId) {
+            if (selectedDeviceNeeds.has(needId)) {
+                selectedDeviceNeeds.delete(needId);
+            } else {
+                selectedDeviceNeeds.add(needId);
+            }
+            renderDeviceWizard();
+            lucide.createIcons();
+        }
+
+        function renderDeviceWizard() {
+            const grid = document.getElementById('device-needs-grid');
+            const recBox = document.getElementById('device-recommendation-box');
+            if (!grid || !recBox) return;
+
+            grid.innerHTML = deviceNeedsOptions.map(opt => {
+                const isSelected = selectedDeviceNeeds.has(opt.id);
+                return `
+                    <button type="button" onclick="toggleDeviceNeed('${opt.id}')"
+                        class="text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3 ${
+                            isSelected
+                            ? 'border-blue-600 bg-blue-50/60 shadow-sm'
+                            : 'border-slate-200/80 bg-slate-50/50 hover:border-slate-300 hover:bg-white'
+                        }">
+                        <div class="w-9 h-9 rounded-xl ${isSelected ? 'galaxy-gradient-bg text-white' : 'bg-white text-slate-600 border border-slate-200'} flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="${opt.icon}" class="w-4 h-4"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-xs sm:text-sm text-slate-900">${opt.label}</span>
+                                <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs ${isSelected ? 'bg-blue-600 text-white' : 'border border-slate-300 bg-white'}">
+                                    ${isSelected ? '✓' : ''}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">${opt.desc}</p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            const needsFoldOrTablet = selectedDeviceNeeds.has('fold_tablet');
+            const needsRugged = selectedDeviceNeeds.has('rugged');
+
+            let tierBadge = '';
+            let title = '';
+            let explanation = '';
+            let recommendedModels = [];
+            let gradientClass = '';
+
+            if (selectedDeviceNeeds.size === 0) {
+                recBox.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-sm text-slate-500">
+                        Sélectionnez au moins un critère ci-dessus pour afficher l'architecture Premium Samsung B2B recommandée.
+                    </div>
+                `;
+                return;
+            }
+
+            if (needsFoldOrTablet) {
+                gradientClass = 'from-indigo-700 via-blue-600 to-cyan-500';
+                tierBadge = 'Multitâches & Grand Écran — Gammes Z';
+                title = 'Galaxy Z Fold8 / Z Fold8 Ultra / Z Flip8';
+                explanation = "Les gammes Z offrent un confort de lecture optimal sur les synthèses PDF, le multitâche multi-fenêtres et le mode Interprète double écran face-à-face en rendez-vous client, complétées par le Galaxy S26 FE pour le reste des équipes.";
+                recommendedModels = [
+                    { name: 'Gammes Z (Z Fold8 / Z Flip8)', tag: 'Multitâches grand écran & Interprète duo' },
+                    { name: 'Galaxy S26 FE / S Series', tag: 'Complément idéal pour les équipes nomades' },
+                    ...(needsRugged ? [{ name: '+ Galaxy S26 FE avec coque renforcée', tag: 'Protection durcie & Galaxy AI complet sur le terrain' }] : [])
+                ];
+            } else if (needsRugged) {
+                gradientClass = 'from-blue-700 via-cyan-600 to-teal-500';
+                tierBadge = 'Smartphone Terrain Durci & Galaxy AI Complet';
+                title = 'Galaxy S26 FE avec coque renforcée';
+                explanation = "Associez un Galaxy S26 FE à une coque renforcée pour obtenir un terminal durci adapté aux contraintes terrain tout en conservant l'intégralité de Galaxy AI en local (Gomme audio, Scanner de documents, Comptes-rendus intelligents).";
+                recommendedModels = [
+                    { name: 'Galaxy S26 FE + Coque renforcée', tag: 'Aspect durci terrain + Galaxy AI complet' },
+                    { name: 'Galaxy XCover7 Pro (en complément)', tag: 'Pour les environnements extrêmes dédiés' }
+                ];
+            } else {
+                gradientClass = 'from-blue-700 via-cyan-600 to-teal-500';
+                tierBadge = 'IA en local & Productivité — Standard B2B';
+                title = 'Galaxy S26 FE : le choix stratégique dès l’entrée du Premium';
+                explanation = "Dès le Galaxy S26 FE, vos équipes accèdent à l'intégralité des 4 piliers Galaxy AI (résumés de réunions/PDF, traduction d'appels, Interprète, Gomme audio) et au traitement IA en local (On-Device) sécurisé par Samsung Knox.";
+                recommendedModels = [
+                    { name: 'Galaxy S26 FE', tag: 'Galaxy AI complet & IA en local' },
+                    { name: 'S Series (S26 / S26+ / S26 Ultra)', tag: 'Option montée en gamme managers & direction' }
+                ];
+            }
+
+            recBox.innerHTML = `
+                <div class="rounded-2xl p-5 sm:p-6 text-white bg-gradient-to-r ${gradientClass} shadow-lg">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="max-w-2xl">
+                            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/20 backdrop-blur-sm mb-2">
+                                ${tierBadge}
+                            </span>
+                            <h4 class="font-display text-lg sm:text-xl font-extrabold leading-snug">${title}</h4>
+                            <p class="text-xs sm:text-sm text-white/95 mt-1.5 leading-relaxed">${explanation}</p>
+                        </div>
+                        <div class="flex flex-col gap-2 shrink-0">
+                            ${recommendedModels.map(m => `
+                                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-xl px-4 py-2.5">
+                                    <div class="font-display font-bold text-sm text-white">${m.name}</div>
+                                    <div class="text-[11px] text-white/85">${m.tag}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderDeviceBenchmarks() {
+            const container = document.getElementById('device-benchmarks-grid');
+            if (!container) return;
+
+            container.innerHTML = deviceBenchmarks.map(dev => `
+                <div class="bg-white rounded-2xl p-4 border-2 ${dev.borderClass} shadow-samsung flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${dev.badgeStyle} mb-2">
+                            ${dev.badge}
+                        </span>
+                        <h4 class="font-display font-extrabold text-base text-slate-900">${dev.name}</h4>
+                        <div class="text-[11px] font-semibold text-blue-600 mt-0.5 mb-3">${dev.aiTier}</div>
+                        <p class="text-xs text-slate-700 leading-relaxed mb-3">${dev.highlight}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Profil idéal</span>
+                        <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">${dev.idealFor}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCompatibilityMatrix() {
+            const table = document.getElementById('compatibility-matrix-table');
+            if (!table) return;
+
+            const selectedCol = document.getElementById('matrix-model-filter')?.value || 'all';
+            const selectedColIndex = matrixColumns.indexOf(selectedCol);
+
+            let html = `
+                <thead>
+                    <tr class="bg-slate-900 text-white text-[11px]">
+                        <th class="p-3 font-bold uppercase tracking-wider sticky left-0 bg-slate-900 z-20 min-w-[110px]">Pilier</th>
+                        <th class="p-3 font-bold uppercase tracking-wider sticky left-[110px] bg-slate-900 z-20 min-w-[230px] border-r border-slate-700">Fonctionnalité Galaxy AI</th>
+                        ${matrixColumns.map((col, idx) => {
+                            const isHighlighted = selectedColIndex === idx;
+                            const isPremium = idx >= 5 && idx <= 9;
+                            return `
+                                <th class="p-2.5 text-center font-bold leading-tight min-w-[92px] border-l border-slate-800 ${
+                                    isHighlighted
+                                    ? 'bg-cyan-500 text-slate-950'
+                                    : isPremium ? 'bg-blue-950 text-cyan-200' : 'bg-slate-900 text-slate-200'
+                                }">
+                                    ${col}
+                                </th>
+                            `;
+                        }).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-xs">
+            `;
+
+            matrixRows.forEach((row) => {
+                html += `
+                    <tr class="hover:bg-blue-50/30 transition-colors">
+                        <td class="p-2.5 font-bold text-[11px] sticky left-0 z-10 ${row.pillarColor} border-r border-slate-200">
+                            ${row.pillar}
+                        </td>
+                        <td class="p-2.5 font-medium text-slate-800 sticky left-[110px] bg-white z-10 border-r border-slate-200">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg ${row.iconBg} text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="${row.icon}" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <span class="leading-snug">${row.feature}</span>
+                            </div>
+                        </td>
+                        ${row.support.map((hasFeature, colIdx) => {
+                            const isHighlighted = selectedColIndex === colIdx;
+                            const cellBg = isHighlighted
+                                ? (hasFeature ? 'bg-cyan-100/80' : 'bg-cyan-50/40')
+                                : (hasFeature ? 'bg-white' : 'bg-slate-50/70');
+                            return `
+                                <td class="p-2 text-center border-l border-slate-100 ${cellBg}">
+                                    ${hasFeature
+                                        ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg ${isHighlighted ? 'bg-blue-700 text-white shadow-sm' : 'bg-blue-50 text-blue-700 font-extrabold'} text-xs">X</span>`
+                                        : `<span class="text-slate-200">—</span>`
+                                    }
+                                </td>
+                            `;
+                        }).join('')}
+                    </tr>
+                `;
+            });
+
+            html += `</tbody>`;
+            table.innerHTML = html;
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
